@@ -22,4 +22,5 @@ export interface HealthStatus {
   ollama_connected: boolean;
   qdrant_connected: boolean;
   redis_connected: boolean;
+  worker_connected?: boolean;
 }

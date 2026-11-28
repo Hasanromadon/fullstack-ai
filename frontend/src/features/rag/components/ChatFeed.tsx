@@ -14,6 +14,7 @@ import {
   Square,
 } from 'lucide-react';
 import type { ChatMessage } from '../../../types';
+import { useDocuments } from '../hooks/useDocuments';
 import { SourceCitationCard } from './SourceCitationCard';
 import { FormattedMessage } from './FormattedMessage';
 import { useFeedback } from '../hooks/useFeedback';
@@ -29,29 +30,6 @@ interface ChatFeedProps {
   sessionId: string;
 }
 
-const STARTER_SUGGESTIONS = [
-  {
-    title: 'Jatah Cuti Tahunan',
-    query: 'Berapa jatah cuti tahunan karyawan tetap dan bagaimana syaratnya?',
-    desc: 'Aturan hak cuti, masa kerja, dan mekanisme pengajuan',
-  },
-  {
-    title: 'Plafon Klaim Kacamata',
-    query: 'Bagaimana ketentuan dan batas maksimal plafon klaim kacamata?',
-    desc: 'Batas biaya penggantian dan syarat kwitansi kacamata',
-  },
-  {
-    title: 'Data UMK 2026',
-    query: 'Berapa data UMK tahun 2026 dan daerah mana yang tertinggi?',
-    desc: 'Daftar upah minimum kabupaten/kota terbaru dan perbandingannya',
-  },
-  {
-    title: 'Fasilitas Kerja Remote (WFH)',
-    query: 'Apakah tersedia tunjangan fasilitas kerja remote (WFH)?',
-    desc: 'Aturan tunjangan internet, listrik, dan kuota kerja fleksibel',
-  },
-];
-
 export function ChatFeed({
   messages,
   onSendMessage,
@@ -60,6 +38,15 @@ export function ChatFeed({
   isLoading,
   sessionId,
 }: ChatFeedProps) {
+  const { documents } = useDocuments();
+  const starters = Array.from(new Map(documents.map((d) => [d.source, d])).values())
+    .slice(0, 4)
+    .map((d) => ({
+      title: d.source.replace(/\.[^.]+$/, ''),
+      query: `Apa isi pokok dokumen ${d.source}?`,
+      desc: d.pages > 0 ? `${d.pages} halaman` : `${d.chunks} potongan`,
+    }));
+
   const [input, setInput] = useState('');
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [showScrollBottom, setShowScrollBottom] = useState(false);
@@ -294,10 +281,10 @@ export function ChatFeed({
           <div className="py-4 space-y-3 max-w-xl mx-auto pt-2">
             <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-400">
               <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-              <span>Contoh Topik & Pertanyaan Populer:</span>
+              <span>{starters.length > 0 ? 'Mulai dari dokumen yang terindeks:' : 'Belum ada dokumen terindeks.'}</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {STARTER_SUGGESTIONS.map((item) => (
+              {starters.map((item) => (
                 <button
                   key={item.query}
                   type="button"
@@ -331,7 +318,7 @@ export function ChatFeed({
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
             disabled={isLoading}
-            placeholder="Tanyakan regulasi resmi, UMK, cuti, reimbursement, tunjangan..."
+            placeholder="Tanyakan sesuatu tentang dokumen Anda..."
             className="flex-1 bg-slate-900 border border-slate-800 rounded-lg px-3.5 py-2.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-500/50 disabled:opacity-50 transition resize-none leading-relaxed"
           />
 
@@ -361,7 +348,7 @@ export function ChatFeed({
           <span>
             Tekan <kbd className="px-1 py-0.5 rounded bg-slate-900 border border-slate-800 font-mono text-[9px] text-slate-400">Enter ↵</kbd> untuk kirim, <kbd className="px-1 py-0.5 rounded bg-slate-900 border border-slate-800 font-mono text-[9px] text-slate-400">Shift + Enter</kbd> baris baru
           </span>
-          <span className="hidden sm:inline">Jawaban hanya berasal dari dokumen yang diunggah</span>
+          <span className="hidden sm:inline">Jawaban disusun dari dokumen yang diunggah; periksa sumbernya</span>
         </div>
       </div>
     </div>

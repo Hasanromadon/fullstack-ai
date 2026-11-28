@@ -72,9 +72,11 @@ export function SourceCitationCard({ sources }: SourceCitationCardProps) {
                         </span>
                       )}
                       {src.relevance_score !== undefined && (
-                        <Badge variant="emerald" className="text-[10px] font-sans">
-                          Kecocokan {Math.round(src.relevance_score * 100)}%
-                        </Badge>
+                        <span title="Skor peringkat hasil pencarian dan reranking; bukan peluang jawabannya benar">
+                          <Badge variant="emerald" className="text-[10px] font-sans">
+                            Skor {Math.round(src.relevance_score * 100)}%
+                          </Badge>
+                        </span>
                       )}
                     </div>
                   </div>

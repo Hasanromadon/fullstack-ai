@@ -128,7 +128,7 @@ export function AgentView() {
             </Button>
             <div className="flex items-center gap-1.5 text-xs text-slate-400">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-              <span className="text-[11px]">Data simulasi (in-memory)</span>
+              <span className="text-[11px]">Data contoh (SQLite)</span>
             </div>
           </div>
 

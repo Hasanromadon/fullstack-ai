@@ -15,6 +15,9 @@ import { DocumentCatalogModal } from './components/DocumentCatalogModal';
 import { QualityMetricsDrawer } from './components/QualityMetricsDrawer';
 import { Button } from '../../components/common/Button';
 
+/** Bagian acak dari ID sesi; awalan `rag-sess-` sama untuk semua sesi sehingga tidak informatif. */
+const shortSession = (id: string) => id.replace(/^rag-sess-/, '').slice(0, 7);
+
 export function RagView() {
   const {
     sessionId,
@@ -66,7 +69,7 @@ export function RagView() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.setAttribute('download', `Konsultasi_Kebijakan_${sessionId.slice(0, 8)}_${dateStr}.md`);
+    link.setAttribute('download', `Tanya_Jawab_${shortSession(sessionId)}_${dateStr}.md`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -90,7 +93,7 @@ export function RagView() {
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-200 hover:text-amber-300 font-mono transition"
             title="Klik untuk salin ID Sesi"
           >
-            <span>Sesi: {sessionId ? sessionId.slice(0, 8) : 'Baru'}</span>
+            <span>Sesi: {sessionId ? shortSession(sessionId) : 'Baru'}</span>
             {copiedSession ? (
               <Check className="w-3 h-3 text-emerald-400" />
             ) : (

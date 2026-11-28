@@ -9,8 +9,7 @@ import {
   PanelLeft,
   FileCode,
   CheckCircle2,
-  RefreshCw,
-} from 'lucide-react';
+  RefreshCw, AlertTriangle } from 'lucide-react';
 import { healthApi } from '../../api/endpoints';
 import type { TabId } from './NavigationTabs';
 
@@ -35,6 +34,8 @@ export function Sidebar({
 
   const health = healthRes?.data;
   const isAllHealthy = health?.ollama_connected && health?.qdrant_connected && health?.redis_connected;
+  const workerDown = Boolean(isAllHealthy) && health?.worker_connected === false;
+  const statusOk = Boolean(isAllHealthy) && !workerDown;
 
   const menuItems = [
     {
@@ -49,8 +50,8 @@ export function Sidebar({
       id: 'agent' as TabId,
       label: 'Asisten Operasional (Agent)',
       shortLabel: 'Agent',
-      desc: 'Automasi & Query SQL ACID',
-      badge: 'SQL',
+      desc: 'Agen dengan alat bantu (data contoh)',
+      badge: 'Demo',
       icon: <Bot className="w-4 h-4 shrink-0" />,
     },
     {
@@ -65,7 +66,7 @@ export function Sidebar({
       id: 'streaming' as TabId,
       label: 'Interaksi Real-time (Chat)',
       shortLabel: 'Streaming',
-      desc: 'Respon Cepat SSE Engine',
+      desc: 'Streaming token demi token',
       badge: 'SSE',
       icon: <Zap className="w-4 h-4 shrink-0" />,
     },
@@ -170,17 +171,21 @@ export function Sidebar({
         {/* System Health Status */}
         <div
           className={`flex items-center gap-2 p-2 rounded-lg text-xs transition border ${
-            isAllHealthy
+            statusOk
               ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400'
               : 'bg-amber-500/10 border-amber-500/20 text-amber-400'
           }`}
-          title="Status layanan (LLM, vector store, cache)"
+          title="Status layanan: LLM, vector store, Redis, dan worker ingest"
         >
-          <CheckCircle2 className="w-4 h-4 shrink-0" />
+          {statusOk ? <CheckCircle2 className="w-4 h-4 shrink-0" /> : <AlertTriangle className="w-4 h-4 shrink-0" />}
           {!isCollapsed && (
             <div className="flex-1 min-w-0">
-              <span className="font-medium text-[11px] block truncate">Sistem Normal</span>
-              <span className="text-[9px] text-slate-400 block truncate">Layanan berjalan</span>
+              <span className="font-medium text-[11px] block truncate">
+                {statusOk ? 'Sistem Normal' : workerDown ? 'Perlu perhatian' : 'Layanan terganggu'}
+              </span>
+              <span className="text-[9px] text-slate-400 block whitespace-normal leading-tight">
+                {statusOk ? 'Layanan berjalan' : workerDown ? 'Worker ingest mati: unggahan tidak diproses' : 'Periksa Ollama, Qdrant, dan Redis'}
+              </span>
             </div>
           )}
           {isHealthFetching && (

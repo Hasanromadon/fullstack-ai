@@ -16,8 +16,8 @@ export function NavigationTabs({ activeTab, onChange }: NavigationTabsProps) {
     {
       id: 'agent' as TabId,
       label: 'Asisten Operasional (Agent)',
-      desc: 'Automasi tugas & query database operasional',
-      badge: 'SQL ACID',
+      desc: 'Agen dengan alat bantu (data contoh)',
+      badge: 'Demo',
       icon: <Bot className="w-4 h-4 text-indigo-400" />,
     },
     {
