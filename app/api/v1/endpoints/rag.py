@@ -43,7 +43,7 @@ class AddClusterRequest(BaseModel):
 @router.post(
     "/query",
     response_model=StandardResponse[RAGQueryResponse],
-    summary="Query Enterprise Knowledge Base via Semantic RAG"
+    summary="Query the knowledge base via semantic RAG"
 )
 async def query_knowledge_base(
     request: RAGQueryRequest,
@@ -79,7 +79,7 @@ async def query_knowledge_base(
 
 @router.post(
     "/query/stream",
-    summary="Stream Enterprise Knowledge Base answer via Server-Sent Events (SSE)"
+    summary="Stream a knowledge base answer via Server-Sent Events (SSE)"
 )
 async def stream_knowledge_base_query(
     request: RAGQueryRequest,
@@ -125,7 +125,7 @@ async def ingest_documents(
     "/ingest/file",
     response_model=StandardResponse[IngestJobResponse],
     status_code=status.HTTP_202_ACCEPTED,
-    summary="Asynchronous enterprise document ingestion (PDF, Markdown, or Text) via ARQ Redis Queue"
+    summary="Asynchronous document ingestion (PDF, Office, image, CSV, Markdown, or text) via the ARQ Redis queue"
 )
 async def ingest_file(
     background_tasks: BackgroundTasks,

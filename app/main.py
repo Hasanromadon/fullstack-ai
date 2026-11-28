@@ -64,7 +64,7 @@ def create_application() -> FastAPI:
     application = FastAPI(
         title=settings.PROJECT_NAME,
         version=settings.VERSION,
-        description="Production Enterprise Full-Stack AI Gateway & Inference Engine",
+        description="API tanya jawab dokumen berbasis RAG yang berjalan lokal: ingest, retrieval hibrida, gerbang kepercayaan, dan sitasi halaman.",
         docs_url="/docs",
         redoc_url="/redoc",
         openapi_url="/openapi.json",
