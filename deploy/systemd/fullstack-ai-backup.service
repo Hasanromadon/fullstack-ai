@@ -1,0 +1,7 @@
+[Unit]
+Description=Backup Fullstack AI (Qdrant + Redis + data)
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/fullstack-ai
+ExecStart=/opt/fullstack-ai/.venv/bin/python scripts/backup.py --keep 7

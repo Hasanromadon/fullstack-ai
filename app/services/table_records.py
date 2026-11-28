@@ -1,0 +1,158 @@
+"""Logika bersama: baris tabel mentah -> catatan mandiri "Kolom: nilai; ..."."""
+import re
+from dataclasses import dataclass, field
+from typing import Dict, List, Optional
+
+_NUMERIC_RE = re.compile(r"^(?:Rp\.?\s*)?[\d.,\s%/\-]+$", re.IGNORECASE)
+_NOT_HEADER_RE = re.compile(r"^\(?[0-9A-Za-z]{1,3}[.)]\)?$|^[-=+*\u2022]$")
+
+
+@dataclass
+class _Carry:
+    header: Optional[List[str]] = None
+    last_row: Dict[int, str] = field(default_factory=dict)
+
+
+def _clean(cell: Optional[str]) -> str:
+    return re.sub(r"\s+", " ", cell).strip() if cell else ""
+
+
+def _is_header(cells: List[str]) -> bool:
+    filled = [c for c in cells if c]
+    if not filled:
+        return False
+    # Header tabel berisi label ringkas; sel dengan kalimat naratif panjang (> 35 karakter) adalah data
+    if any(len(c) > 35 for c in filled):
+        return False
+    return (
+        len(filled) >= 2 and len(filled) * 2 >= len(cells)
+        and not any(_NUMERIC_RE.match(c) or _NOT_HEADER_RE.match(c) for c in filled)
+    )
+
+
+def _is_hierarchical_parent(cells: List[str], ncols: int) -> bool:
+    """Parent header memiliki sel bentang (colspan) sehingga jumlah sel terisi < ncols."""
+    filled = [c for c in cells if c]
+    if len(filled) < 2 or len(filled) >= ncols:
+        return False
+    if any(len(c) > 35 for c in filled):
+        return False
+    return not any(_NUMERIC_RE.match(c) or _NOT_HEADER_RE.match(c) for c in filled)
+
+
+def _fuse_hierarchical_headers(parent_row: List[str], child_row: List[str]) -> List[str]:
+    """Menggabungkan header bertingkat (parent-child) dengan forward-fill horizontal."""
+    filled_parents: List[str] = []
+    current_parent = ""
+    for c in parent_row:
+        if c:
+            current_parent = c
+        filled_parents.append(current_parent)
+
+    fused: List[str] = []
+    ncols = max(len(parent_row), len(child_row))
+    for i in range(ncols):
+        p = filled_parents[i] if i < len(filled_parents) else ""
+        c = child_row[i] if i < len(child_row) else ""
+        if p and c and p != c:
+            fused.append(f"{p} - {c}")
+        elif c:
+            fused.append(c)
+        elif p:
+            fused.append(p)
+        else:
+            fused.append(f"Kolom {i + 1}")
+    return fused
+
+
+def rows_to_records(rows: List[List[Optional[str]]], carry: _Carry) -> List[str]:
+    """Ubah baris mentah tabel menjadi catatan.
+
+    Mendukung:
+    1. Multi-tier hierarchical header fusion (SOP alur / pelaksana & mutu baku).
+    2. Vertical carry-over untuk sel gabungan (merged cells).
+    3. Row continuation merger untuk teks membungkus (wrapped multi-line rows).
+    """
+    records: List[str] = []
+    ncols = max((len(r) for r in rows), default=0)
+    if carry.header is not None and len(carry.header) != ncols:
+        carry.header, carry.last_row = None, {}
+    repeated_header = carry.header
+
+    pending_header: Optional[List[str]] = None
+
+    for raw in rows:
+        raw = list(raw) + [None] * (ncols - len(raw))
+        cleaned = [_clean(c) for c in raw]
+        if not any(cleaned):
+            continue
+
+        if ncols > 1 and cleaned[0] and all(c is None for c in raw[1:]):
+            continue  # baris judul tabel (satu sel gabungan selebar tabel)
+
+        # Deteksi Header Bertingkat (Hierarchical Header) vs Single Header Normal
+        if carry.header is None:
+            if pending_header is None:
+                if _is_hierarchical_parent(cleaned, ncols):
+                    pending_header = cleaned
+                    continue
+                elif _is_header(cleaned):
+                    carry.header = [c or f"Kolom {i + 1}" for i, c in enumerate(cleaned)]
+                    continue
+            else:
+                if _is_header(cleaned):
+                    # Baris kedua adalah sub-header -> fuse parent & child
+                    carry.header = _fuse_hierarchical_headers(pending_header, cleaned)
+                    pending_header = None
+                    continue
+                else:
+                    # Baris kedua bukan header -> pending adalah single header
+                    carry.header = [c or f"Kolom {i + 1}" for i, c in enumerate(pending_header)]
+                    pending_header = None
+
+        if repeated_header is not None and cleaned == repeated_header:
+            repeated_header = None
+            continue  # header yang diulang di halaman berikutnya
+
+        # Jika masih ada pending header sebelum data baris diproses
+        if carry.header is None and pending_header is not None:
+            carry.header = [c or f"Kolom {i + 1}" for i, c in enumerate(pending_header)]
+            pending_header = None
+
+        filled: List[str] = []
+        for i, cell in enumerate(raw):
+            value = cleaned[i]
+            if cell is None and i in carry.last_row:
+                value = carry.last_row[i]
+            filled.append(value)
+        carry.last_row = {i: v for i, v in enumerate(filled) if v}
+
+        header = carry.header or [f"Kolom {i + 1}" for i in range(ncols)]
+        generic = all(h.startswith("Kolom ") for h in header)
+        if generic:
+            values = [v for v in filled if v]
+            if values:
+                records.append(" | ".join(values))
+            continue
+
+        # Deteksi Baris Kelanjutan (Row Continuation / Wrapped Lines)
+        # Kasus: Kolom nomor/kunci kosong, kolom metrik akhir kosong, hanya ada teks aktivitas
+        is_continuation = (
+            len(records) > 0
+            and not cleaned[0]  # Kolom No kosong
+            and sum(1 for c in cleaned if c) == 1  # Hanya 1 sel yang terisi teks (misal Aktivitas)
+            and any(filled[i] for i in range(1, len(filled) - 1))
+        )
+
+        if is_continuation:
+            # Ambil sel yang terisi dan gabungkan ke teks di record sebelumnya
+            extra_text = " ".join(c for c in cleaned if c)
+            if extra_text and records:
+                records[-1] = f"{records[-1]} {extra_text}"
+            continue
+
+        parts = [f"{h}: {v}" for h, v in zip(header, filled) if v]
+        if parts:
+            records.append("; ".join(parts))
+
+    return records

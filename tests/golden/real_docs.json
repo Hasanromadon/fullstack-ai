@@ -1,0 +1,195 @@
+[
+ {
+  "q": "Melalui aplikasi apa sisa cuti pegawai diperiksa?",
+  "cat": "factual",
+  "any": [
+   "SiMaster"
+  ]
+ },
+ {
+  "q": "Berapa lama waktu untuk mengarsip berkas permohonan cuti ASN?",
+  "cat": "factual",
+  "any": [
+   "1 Jam"
+  ]
+ },
+ {
+  "q": "Apa dasar hukum SOP pengusulan cuti ASN?",
+  "cat": "factual",
+  "any": [
+   "Nomor 20 Tahun 2023",
+   "Nomor 7 Tahun 2021"
+  ]
+ },
+ {
+  "q": "Usulan cuti ASN yang sudah ditandatangani dikirim ke mana?",
+  "cat": "factual",
+  "any": [
+   "BKD"
+  ]
+ },
+ {
+  "q": "Apa kualifikasi pendidikan pelaksana SOP cuti?",
+  "cat": "factual",
+  "any": [
+   "S1"
+  ]
+ },
+ {
+  "q": "Berapa hari kerja untuk menyusun jawaban permohonan informasi PPID?",
+  "cat": "factual",
+  "any": [
+   "12 hari"
+  ]
+ },
+ {
+  "q": "Berapa batas waktu menandatangani jawaban permohonan informasi?",
+  "cat": "factual",
+  "any": [
+   "3 hari kerja"
+  ]
+ },
+ {
+  "q": "Apa yang dilakukan terhadap gabah yang kurang baik?",
+  "cat": "factual",
+  "any": [
+   "negosiasi"
+  ]
+ },
+ {
+  "q": "Apa alat bantu untuk memeriksa kadar air gabah?",
+  "cat": "factual",
+  "any": [
+   "kadar air"
+  ]
+ },
+ {
+  "q": "Apa nomor SOP Miss Order?",
+  "cat": "factual",
+  "any": [
+   "005/SOP/PP/PTDSSU/XI/2021"
+  ]
+ },
+ {
+  "q": "Penjualan beli putus dilakukan kepada siapa?",
+  "cat": "factual",
+  "any": [
+   "distributor"
+  ]
+ },
+ {
+  "q": "Apa nomor SOP Penjualan Kredit?",
+  "cat": "factual",
+  "any": [
+   "004/SOP"
+  ]
+ },
+ {
+  "q": "Berapa PTKP untuk TK/0 pada tarif efektif kategori A?",
+  "cat": "factual",
+  "any": [
+   "54 juta"
+  ]
+ },
+ {
+  "q": "Kategori TER C berlaku untuk status PTKP apa?",
+  "cat": "factual",
+  "any": [
+   "K/3"
+  ]
+ },
+ {
+  "q": "Kategori TER B mencakup status PTKP apa saja?",
+  "cat": "factual",
+  "any": [
+   "TK/2"
+  ]
+ },
+ {
+  "q": "penghasilan sampai 5.400.000 tarifnya berapa?",
+  "cat": "short",
+  "any": [
+   "5.400.000"
+  ]
+ },
+ {
+  "q": "kadar air",
+  "cat": "short",
+  "any": [
+   "kadar air"
+  ]
+ },
+ {
+  "q": "SiMaster",
+  "cat": "short",
+  "any": [
+   "SiMaster"
+  ]
+ },
+ {
+  "q": "Berapa lama menerima permohonan informasi dari pemohon?",
+  "cat": "near_miss",
+  "any": [
+   "1 Hari"
+  ]
+ },
+ {
+  "q": "Berapa menit menerima surat permohonan cuti dari ASN?",
+  "cat": "near_miss",
+  "any": [
+   "15 Menit"
+  ]
+ },
+ {
+  "q": "Bagaimana resep rendang yang enak?",
+  "cat": "out_of_domain",
+  "ood": true
+ },
+ {
+  "q": "Siapa presiden pertama Amerika Serikat?",
+  "cat": "out_of_domain",
+  "ood": true
+ },
+ {
+  "q": "Bagaimana cara instal Python di Windows?",
+  "cat": "out_of_domain",
+  "ood": true
+ },
+ {
+  "q": "Apa ibu kota Prancis?",
+  "cat": "out_of_domain",
+  "ood": true
+ },
+ {
+  "q": "Apa itu fotosintesis?",
+  "cat": "out_of_domain",
+  "ood": true
+ },
+ {
+  "q": "Bagaimana cara mengurus paspor baru?",
+  "cat": "out_of_domain",
+  "ood": true
+ },
+ {
+  "q": "dimana ngajuin cuti ASN?",
+  "cat": "colloquial",
+  "any": [
+   "permohonan",
+   "formulir"
+  ]
+ },
+ {
+  "q": "berapa lama cabdin nyampein surat edaran cuti?",
+  "cat": "colloquial",
+  "any": [
+   "30 Menit"
+  ]
+ },
+ {
+  "q": "gabah jelek diapain?",
+  "cat": "colloquial",
+  "any": [
+   "negosiasi"
+  ]
+ }
+]

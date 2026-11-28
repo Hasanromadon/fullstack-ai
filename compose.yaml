@@ -1,0 +1,93 @@
+# Podman Compose configuration for Enterprise AI Ecosystem
+services:
+  qdrant:
+    image: docker.io/qdrant/qdrant:v1.20.2
+    container_name: fullstack_ai_qdrant
+    restart: unless-stopped
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage:z
+    environment:
+      - QDRANT__SERVICE__ENABLE_STATIC_CONTENT=1
+
+  redis:
+    image: docker.io/library/redis:8.10.3-alpine
+    container_name: fullstack_ai_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data:z
+    command: ["redis-server", "--appendonly", "yes"]
+
+  api:
+    build:
+      context: .
+      dockerfile: Containerfile
+    container_name: fullstack_ai_api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=production
+      - DEBUG=false
+      - QDRANT_URL=http://qdrant:6333
+      - QDRANT_COLLECTION=enterprise_knowledge
+      - QDRANT_CACHE_COLLECTION=semantic_cache
+      - REDIS_URL=redis://redis:6379/0
+      - OLLAMA_BASE_URL=http://host.containers.internal:11434
+      - DEFAULT_MODEL=qwen3.5:4b
+      - QUERY_REWRITE_TIMEOUT_SECONDS=30.0
+      - SEMANTIC_CACHE_ENABLED=true
+    extra_hosts:
+      - "host.containers.internal:host-gateway"
+    volumes:
+      - staging_data:/app/data/staging:z
+      - feedback_data:/app/data:z
+    depends_on:
+      - qdrant
+      - redis
+
+  ingestion-worker:
+    build:
+      context: .
+      dockerfile: Containerfile
+    container_name: fullstack_ai_worker
+    restart: unless-stopped
+    command: ["python", "-m", "arq", "app.workers.ingestion_worker.WorkerSettings"]
+    healthcheck:
+      test: ["CMD", "arq", "--check", "app.workers.ingestion_worker.WorkerSettings"]
+      interval: 30s
+      timeout: 15s
+      retries: 3
+      start_period: 40s
+    volumes:
+      - staging_data:/app/data/staging:z
+    environment:
+      - ENVIRONMENT=production
+      - DEBUG=false
+      - QDRANT_URL=http://qdrant:6333
+      - QDRANT_COLLECTION=enterprise_knowledge
+      - QDRANT_CACHE_COLLECTION=semantic_cache
+      - REDIS_URL=redis://redis:6379/0
+      - OLLAMA_BASE_URL=http://host.containers.internal:11434
+      - DEFAULT_MODEL=qwen3.5:4b
+    extra_hosts:
+      - "host.containers.internal:host-gateway"
+    depends_on:
+      - qdrant
+      - redis
+
+volumes:
+  qdrant_data:
+    external: true
+    name: qdrant_storage
+  redis_data:
+  staging_data:
+    external: true
+    name: fullstack_staging
+  feedback_data:
+    external: true
+    name: fullstack_feedback

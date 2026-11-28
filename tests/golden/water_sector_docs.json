@@ -1,0 +1,149 @@
+[
+ {
+  "q": "Berapa periode pengurasan tangki septik?",
+  "cat": "factual",
+  "any": [
+   "2 - 5",
+   "2-5"
+  ]
+ },
+ {
+  "q": "Berapa banyak lumpur per orang per tahun untuk perencanaan tangki septik?",
+  "cat": "factual",
+  "any": [
+   "30 - 40"
+  ]
+ },
+ {
+  "q": "Berapa lebar minimal tangki septik?",
+  "cat": "factual",
+  "any": [
+   "0,75"
+  ]
+ },
+ {
+  "q": "Berapa diameter minimum pipa PVC pada tangki septik?",
+  "cat": "factual",
+  "any": [
+   "110 mm"
+  ]
+ },
+ {
+  "q": "Berapa kemiringan minimum pipa?",
+  "cat": "factual",
+  "any": [
+   "2 %"
+  ]
+ },
+ {
+  "q": "Berapa lebar galian minimum untuk pipa resapan?",
+  "cat": "factual",
+  "any": [
+   "500 mm"
+  ]
+ },
+ {
+  "q": "Berapa waktu detensi yang diambil untuk perencanaan?",
+  "cat": "factual",
+  "any": [
+   "diambil 2 hari"
+  ]
+ },
+ {
+  "q": "Berapa tinggi minimal tangki septik?",
+  "cat": "factual",
+  "any": [
+   "1,5 m"
+  ]
+ },
+ {
+  "q": "Mengapa SOP harus ada menurut paparan Kabupaten Gresik?",
+  "cat": "factual",
+  "any": [
+   "Kenapa SOP harus ada"
+  ]
+ },
+ {
+  "q": "Ada berapa kategori kinerja BUMD pengelola air limbah domestik?",
+  "cat": "factual",
+  "any": [
+   "4 (empat) kategori"
+  ]
+ },
+ {
+  "q": "Berapa jumlah PDAM yang berkategori sehat?",
+  "cat": "factual",
+  "any": [
+   "209 PDAM sehat"
+  ]
+ },
+ {
+  "q": "Berapa jumlah PDAM yang kurang sehat?",
+  "cat": "factual",
+  "any": [
+   "103 PDAM kurang sehat"
+  ]
+ },
+ {
+  "q": "Berapa bobot aspek pelayanan dalam penilaian kinerja UPTD?",
+  "cat": "factual",
+  "any": [
+   "Pelayanan; Bobot: 30%"
+  ]
+ },
+ {
+  "q": "Berapa bobot aspek keuangan dalam penilaian kinerja UPTD?",
+  "cat": "factual",
+  "any": [
+   "Keuangan; Bobot: 30%"
+  ]
+ },
+ {
+  "q": "Berapa bobot aspek operasional dalam penilaian kinerja UPTD?",
+  "cat": "factual",
+  "any": [
+   "Operasional; Bobot: 20%"
+  ]
+ },
+ {
+  "q": "Berapa bobot tingkat penyelesaian pengaduan SPALD?",
+  "cat": "factual",
+  "any": [
+   "Penyelesaian pengaduan SPALD; Bobot: 23%"
+  ]
+ },
+ {
+  "q": "Berapa bobot efektivitas pengelolaan belanja UPTD?",
+  "cat": "factual",
+  "any": [
+   "belanja UPTD; Bobot: 33%"
+  ]
+ },
+ {
+  "q": "Berapa bobot indikator pertumbuhan jumlah pelanggan SPALD?",
+  "cat": "factual",
+  "any": [
+   "pelanggan SPALD; Bobot: 24%"
+  ]
+ },
+ {
+  "q": "Berapa harga saham BBCA hari ini?",
+  "cat": "out_of_domain",
+  "ood": true
+ },
+ {
+  "q": "Bagaimana resep nasi goreng kampung?",
+  "cat": "out_of_domain",
+  "ood": true
+ },
+ {
+  "q": "Siapa presiden pertama Amerika Serikat?",
+  "cat": "out_of_domain",
+  "ood": true
+ },
+ {
+  "q": "Apa ibu kota Prancis?",
+  "cat": "out_of_domain",
+  "ood": true
+ }
+]

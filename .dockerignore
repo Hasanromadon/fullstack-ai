@@ -1,0 +1,14 @@
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+frontend/node_modules
+frontend/dist
+.git
+.github
+.gemini
+CLAUDE.md
+GEMINI.md
+AGENTS.md
+.claude

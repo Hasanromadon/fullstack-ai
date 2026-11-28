@@ -1,0 +1,73 @@
+# Benchmark RAG
+
+Pengukuran yang bisa diulang untuk setiap perubahan pada retrieval, ekstraksi, skor, atau model.
+Dokumen uji **tidak ikut repo** (hak redistribusi); golden hanya berisi pertanyaan dan potongan bukti pendek.
+
+## Menjalankan
+
+```bash
+.venv/bin/python scripts/benchmark.py --golden benchmarks/golden/fresh_legal_tax.json --docs /folder/dokumen --repeats 3 --show-failures
+```
+
+`--docs` adalah folder berisi berkas dengan **nama persis** seperti daftar `docs` di golden (symlink boleh).
+Skrip meng-ingest ke koleksi sementara bernama unik lalu menghapusnya; koleksi live dan cache semantik tidak disentuh.
+Butuh Qdrant, Redis, dan Ollama hidup seperti suite tes.
+
+`--concurrency N` mengajukan N pertanyaan bersamaan dan mencetak throughput (pertanyaan/detik); angkanya hanya berlaku untuk mesin yang menjalankannya.
+
+Bandingkan dengan hasil sebelumnya (disimpan otomatis di `benchmarks/results/`, tidak ikut git):
+
+```bash
+... --baseline benchmarks/results/fresh_legal_tax-20261127-101500.json --fail-on-regression
+```
+
+## Set golden
+
+| Berkas | Isi | Catatan |
+|---|---|---|
+| `old_tuned_gov_edu.json` | UMK, tata tertib, PERKA, perda, laba rugi (5 berkas) | Pipeline pernah disetel terhadap set ini: untuk regresi, bukan generalisasi |
+| `heldout_gov_en.json` | LAKIN, LKPP, IPCC, Stanford, survei LLM (5 PDF besar) | Sudah dilihat berkali-kali selama perbaikan |
+| `fresh_legal_tax.json` | KUHP Buku Kesatu (`01_KUHP.pdf`), deck PMK 168/2023 (`02_PMK168_PPh21_TER.pdf`), SDSN 2023 (`03_SDSN_2023.pdf`) | Dokumen hukum/pajak berbahasa Indonesia |
+| `fresh_sop_pdp.json` | PermenPAN 35/2012 (SOP), panduan kesiapan UU PDP, artikel hukum PDP (`01_PermenPAN_35_2012_SOP.pdf`, `02_Panduan_Kesiapan_UU_PDP.pdf`, `03_Artikel_Kepastian_Hukum_PDP.pdf`) | Draf otomatis disaring tanpa pemeriksaan manusia; 24 pertanyaan + 4 di luar cakupan. Baru diukur sekali (4B: jawaban 22/24 setelah dua kunci dilonggarkan) |
+
+Set mana pun yang sudah dipakai untuk memandu perbaikan tidak lagi mengukur generalisasi. Tambahkan set baru dengan dokumen
+yang belum pernah dilihat sebelum menyimpulkan bahwa suatu perubahan "lebih baik".
+
+## Format golden
+
+```json
+{"name": "...", "docs": ["a.pdf"], "questions": [
+  {"q": "Berapa tarif PPN?", "any": ["11%"], "doc": "SDSN"},
+  {"q": "Siapa presiden pertama Amerika Serikat?", "ood": true}
+]}
+```
+
+- `any`: jawaban benar bila salah satu butir ada di jawaban (jawaban) / di sumber yang dikembalikan (retrieval).
+- Butir murni angka dicocokkan sebagai angka tanpa memedulikan gaya pemisah (`1,09` = `1.09`, `10.000,00` = `10.000`,
+  `14,00%` = `14%`) dan tidak sebagai substring (`10.000` tidak cocok dengan `110.000`). Butir lain: substring tanpa
+  memedulikan huruf besar/kecil dan spasi.
+- `ood: true`: pertanyaan di luar cakupan; benar bila ditolak.
+- Tulis butir dari **teks mentah dokumen**, sebelum melihat keluaran pipeline.
+
+## Membaca hasil
+
+- **Penilai otomatis tidak sempurna.** Parafrase yang benar bisa dinilai salah, dan jawaban yang menyebut angka benar dengan
+  alasan salah bisa dinilai benar. Baca jawaban pada `--show-failures` sebelum menyimpulkan.
+- **`--repeats` hanya mendeteksi nondeterminisme.** Pada suhu generasi 0 dan konteks yang sama, ulangan menghasilkan jawaban
+  identik (terukur: 0 pertanyaan tidak stabil dari 23 dalam 2 run). Model kecil justru membalik jawaban ketika konteks atau
+  prompt berubah sedikit (urutan potongan, satu kalimat tambahan), jadi selisih 1-2 jawaban antar **versi kode** tetap bisa noise
+  walau ulangan stabil. `--answer-tolerance` (bawaan 1) mengatur batas regresi; baca jawaban pada `--show-failures`.
+- Latensi diukur pada mesin yang menjalankan benchmark; bandingkan hanya pada mesin yang sama.
+
+## Menyusun draf set baru
+
+`scripts/generate_golden.py` membuat draf pertanyaan dari dokumen dengan LLM yang dikonfigurasi (model lokal atau API):
+
+```bash
+.venv/bin/python scripts/generate_golden.py --docs /folder/dokumen --per-doc 12 --out benchmarks/golden/draft_baru.json
+```
+
+Bukti divalidasi mesin: harus kutipan persis 3-12 kata yang muncul tepat sekali di dokumen, dan pertanyaan tidak boleh membocorkannya
+atau merujuk "teks ini". Yang tersisa untuk manusia hanya mutu pertanyaan (jelas, tidak ambigu, benar-benar layak ditanyakan).
+Setiap butir bertanda `"needs_review": true`; periksa, hapus yang buruk, lalu hapus tandanya. Set yang dibuat dari dokumen yang
+belum pernah dilihat pipeline adalah satu-satunya yang mengukur generalisasi.

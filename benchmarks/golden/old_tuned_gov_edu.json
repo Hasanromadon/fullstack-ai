@@ -1,0 +1,221 @@
+{
+ "name": "old_tuned_gov_edu",
+ "description": "Set lama yang dituning (UMK, tata tertib, PERKA, peraturan daerah, laba rugi). Pipeline pernah disetel terhadap set ini: pakai untuk regresi, bukan generalisasi.",
+ "docs": [
+  "DAFTAR-UMK-TAHUN-2026.pdf",
+  "Laba-Rugi.pdf",
+  "PEMBENTUKAN PERATURAN PERUNDANG-UNDANGAN DAERAH.pptx",
+  "SALINAN-PERKA-NOMOR-16-TAHUN-2022.pdf",
+  "TATA-TERTIB-PESERTA-DIDIK-2021-2022-REV.pptx"
+ ],
+ "questions": [
+  {
+   "q": "Berapa UMK 2026 Kota Bekasi?",
+   "any": [
+    "5,999,443",
+    "5.999.443"
+   ],
+   "doc": "umum"
+  },
+  {
+   "q": "Berapa UMK 2026 Kabupaten Sragen?",
+   "any": [
+    "2,337,700",
+    "2.337.700"
+   ],
+   "doc": "umum"
+  },
+  {
+   "q": "Berapa UMK 2026 Kota Surabaya?",
+   "any": [
+    "5,288,796",
+    "5.288.796"
+   ],
+   "doc": "umum"
+  },
+  {
+   "q": "Berapa UMK 2026 Kota Batam?",
+   "any": [
+    "5,357,982",
+    "5.357.982"
+   ],
+   "doc": "umum"
+  },
+  {
+   "q": "Berapa UMK 2026 Kabupaten Lumajang?",
+   "any": [
+    "2,578,320",
+    "2.578.320"
+   ],
+   "doc": "umum"
+  },
+  {
+   "q": "Apa nomor Keputusan Gubernur Jawa Timur tentang UMK 2026?",
+   "any": [
+    "100.3.3.1/937/013/2025"
+   ],
+   "doc": "umum"
+  },
+  {
+   "q": "Berapa rentang poin untuk pelanggaran ringan peserta didik?",
+   "any": [
+    "5 sampai dengan 30",
+    "5 sampai 30",
+    "5-30",
+    "5 - 30",
+    "5 s.d. 30",
+    "5 hingga 30"
+   ],
+   "doc": "umum"
+  },
+  {
+   "q": "Berapa poin pelanggaran membawa kendaraan bermotor ke sekolah?",
+   "any": [
+    "50-60",
+    "50 - 60",
+    "50 sampai 60",
+    "50 s.d. 60",
+    "50 hingga 60"
+   ],
+   "doc": "umum"
+  },
+  {
+   "q": "Pukul berapa jam belajar peserta didik berakhir pada hari Senin sampai Kamis?",
+   "any": [
+    "12.00",
+    "12:00"
+   ],
+   "doc": "umum"
+  },
+  {
+   "q": "Berapa kali terlambat berulang sebelum orang tua peserta didik dipanggil?",
+   "any": [
+    "3 (tiga)",
+    "tiga kali",
+    "3 kali",
+    "tiga (3)"
+   ],
+   "doc": "umum"
+  },
+  {
+   "q": "Pembinaan di rumah berapa hari jika skor pelanggaran mencapai 75?",
+   "any": [
+    "3 (tiga) hari",
+    "tiga hari",
+    "3 hari",
+    "tiga (3) hari"
+   ],
+   "doc": "umum"
+  },
+  {
+   "q": "Kapan belajar dari rumah tahun pelajaran 2021/2022 dimulai?",
+   "any": [
+    "12 juli 2021"
+   ],
+   "doc": "umum"
+  },
+  {
+   "q": "UU Nomor berapa yang menjadi perubahan kedua atas UU Nomor 12 Tahun 2011?",
+   "any": [
+    "13 tahun 2022"
+   ],
+   "doc": "umum"
+  },
+  {
+   "q": "Apa asas pembentukan peraturan perundang-undangan yang baik yang terakhir disebut?",
+   "any": [
+    "keterbukaan"
+   ],
+   "doc": "umum"
+  },
+  {
+   "q": "Apa arti Lex Specialis Derogat Legi Generalis?",
+   "any": [
+    "bersifat khusus",
+    "khusus menyampingkan",
+    "khusus mengesampingkan",
+    "khusus mengenyampingkan"
+   ],
+   "doc": "umum"
+  },
+  {
+   "q": "Dalam hierarki peraturan perundang-undangan, apa yang berada tepat di bawah Peraturan Pemerintah?",
+   "any": [
+    "peraturan presiden"
+   ],
+   "doc": "umum"
+  },
+  {
+   "q": "Pada tanggal berapa Peraturan Kepala BP Batam Nomor 16 Tahun 2022 ditetapkan?",
+   "any": [
+    "27 september 2022"
+   ],
+   "doc": "umum"
+  },
+  {
+   "q": "Paling lambat berapa hari pengembalian biaya dilakukan setelah PUK ditutup jika jasa pelayanan tidak diberikan?",
+   "any": [
+    "7 (tujuh) hari",
+    "tujuh hari",
+    "7 hari",
+    "tujuh (7) hari"
+   ],
+   "doc": "umum"
+  },
+  {
+   "q": "PUK adalah singkatan dari apa?",
+   "any": [
+    "pernyataan umum kapal"
+   ],
+   "doc": "umum"
+  },
+  {
+   "q": "Pasal berapa yang menyatakan pelayanan jasa kepelabuhanan dilaksanakan melalui Sistem Informasi Kepelabuhanan?",
+   "any": [
+    "14a"
+   ],
+   "doc": "umum"
+  },
+  {
+   "q": "Apa nomor rangka Toyota Inova V BK 1402 QT?",
+   "any": [
+    "mhfxw43g7c4067838"
+   ],
+   "doc": "umum"
+  },
+  {
+   "q": "Berapa jumlah alat studio dan komunikasi pada kartu inventaris?",
+   "any": [
+    "16"
+   ],
+   "doc": "umum"
+  },
+  {
+   "q": "Pada tahun berapa Toyota Inova Reborn BK 1909 AAG diperoleh?",
+   "any": [
+    "2019"
+   ],
+   "doc": "umum"
+  },
+  {
+   "q": "Berapa UMK 2026 Kota Medan?",
+   "ood": true,
+   "doc": ""
+  },
+  {
+   "q": "Berapa tarif jasa pandu kapal di Pelabuhan Batam?",
+   "ood": true,
+   "doc": ""
+  },
+  {
+   "q": "Apa sanksi bagi peserta didik yang membawa laptop ke sekolah?",
+   "ood": true,
+   "doc": ""
+  },
+  {
+   "q": "Bagaimana resep rendang yang enak?",
+   "ood": true,
+   "doc": ""
+  }
+ ]
+}

@@ -1,0 +1,274 @@
+[
+ {
+  "q": "Berapa hari cuti tahunan karyawan tetap?",
+  "cat": "factual",
+  "src": "hr_handbook.md",
+  "any": [
+   "12 hari"
+  ]
+ },
+ {
+  "q": "Apakah karyawan baru yang belum setahun dapat cuti tahunan?",
+  "cat": "near_miss",
+  "src": "hr_handbook.md",
+  "any": [
+   "belum genap 1 tahun",
+   "belum berhak"
+  ]
+ },
+ {
+  "q": "Sisa cuti bisa dibawa ke tahun depan berapa hari?",
+  "cat": "factual",
+  "src": "hr_handbook.md",
+  "any": [
+   "maksimal 5 hari"
+  ]
+ },
+ {
+  "q": "Berapa lama cuti melahirkan?",
+  "cat": "factual",
+  "src": "hr_handbook.md",
+  "any": [
+   "3 bulan"
+  ]
+ },
+ {
+  "q": "Kapan harus mengajukan cuti melahirkan?",
+  "cat": "factual",
+  "src": "hr_handbook.md",
+  "any": [
+   "30 hari sebelum"
+  ]
+ },
+ {
+  "q": "Cuti kalau menikah dapat berapa hari?",
+  "cat": "factual",
+  "src": "hr_handbook.md",
+  "any": [
+   "3 hari kerja"
+  ]
+ },
+ {
+  "q": "Berapa hari boleh WFH dalam seminggu?",
+  "cat": "factual",
+  "src": "hr_handbook.md",
+  "any": [
+   "maksimal 2 hari"
+  ]
+ },
+ {
+  "q": "wfh",
+  "cat": "short",
+  "src": "hr_handbook.md",
+  "any": [
+   "maksimal 2 hari"
+  ]
+ },
+ {
+  "q": "Jam kerja kantor berapa jam per minggu?",
+  "cat": "factual",
+  "src": "hr_handbook.md",
+  "any": [
+   "40 jam"
+  ]
+ },
+ {
+  "q": "Kalau kacamata berapa?",
+  "cat": "short",
+  "src": "hr_handbook.md",
+  "any": [
+   "5.000.000"
+  ]
+ },
+ {
+  "q": "Plafon penggantian biaya kacamata dan obat per tahun?",
+  "cat": "factual",
+  "src": "hr_handbook.md",
+  "any": [
+   "5.000.000"
+  ]
+ },
+ {
+  "q": "Berapa tunjangan transportasi per bulan?",
+  "cat": "factual",
+  "src": "hr_handbook.md",
+  "any": [
+   "750.000"
+  ]
+ },
+ {
+  "q": "Anggaran sertifikasi untuk insinyur berapa?",
+  "cat": "factual",
+  "src": "hr_handbook.md",
+  "any": [
+   "10.000.000"
+  ]
+ },
+ {
+  "q": "Bonus tahunan dibayar bulan apa?",
+  "cat": "factual",
+  "src": "hr_handbook.md",
+  "any": [
+   "Desember"
+  ]
+ },
+ {
+  "q": "Apakah karyawan yang resign dapat bonus?",
+  "cat": "near_miss",
+  "src": "hr_handbook.md",
+  "any": [
+   "resign sebelum 31 Desember"
+  ]
+ },
+ {
+  "q": "Upah lembur jam pertama berapa kali lipat?",
+  "cat": "factual",
+  "src": "hr_handbook.md",
+  "any": [
+   "1,5 kali"
+  ]
+ },
+ {
+  "q": "Berapa batas permintaan API per menit?",
+  "cat": "factual",
+  "src": "api_platform.md",
+  "any": [
+   "100 permintaan per menit"
+  ]
+ },
+ {
+  "q": "Apa arti respons HTTP 429?",
+  "cat": "factual",
+  "src": "api_platform.md",
+  "any": [
+   "Retry-After"
+  ]
+ },
+ {
+  "q": "Berapa kali maksimal retry?",
+  "cat": "factual",
+  "src": "api_platform.md",
+  "any": [
+   "maksimal 5 percobaan"
+  ]
+ },
+ {
+  "q": "batas laju",
+  "cat": "short",
+  "src": "api_platform.md",
+  "any": [
+   "100 permintaan per menit"
+  ]
+ },
+ {
+  "q": "Berapa lama token akses berlaku?",
+  "cat": "factual",
+  "src": "api_platform.md",
+  "any": [
+   "60 menit"
+  ]
+ },
+ {
+  "q": "Algoritma tanda tangan webhook apa?",
+  "cat": "factual",
+  "src": "api_platform.md",
+  "any": [
+   "HMAC SHA-256"
+  ]
+ },
+ {
+  "q": "Berapa kali webhook dicoba ulang?",
+  "cat": "factual",
+  "src": "api_platform.md",
+  "any": [
+   "8 kali"
+  ]
+ },
+ {
+  "q": "Biaya transaksi kartu kredit berapa persen?",
+  "cat": "factual",
+  "src": "api_platform.md",
+  "any": [
+   "2,9 persen"
+  ]
+ },
+ {
+  "q": "Biaya virtual account?",
+  "cat": "short",
+  "src": "api_platform.md",
+  "any": [
+   "Rp 4.000"
+  ]
+ },
+ {
+  "q": "Kapan dana dicairkan?",
+  "cat": "factual",
+  "src": "api_platform.md",
+  "any": [
+   "T+1"
+  ]
+ },
+ {
+  "q": "Awalan kunci API produksi apa?",
+  "cat": "factual",
+  "src": "api_platform.md",
+  "any": [
+   "sk_live"
+  ]
+ },
+ {
+  "q": "Bagaimana resep dan takaran bumbu memasak opor ayam kampung gurih?",
+  "cat": "out_of_domain",
+  "ood": true
+ },
+ {
+  "q": "Rekomendasi build item hero Dota 2 Invoker untuk mid lane",
+  "cat": "out_of_domain",
+  "ood": true
+ },
+ {
+  "q": "Siapa aktor pemeran utama film Spider-Man No Way Home?",
+  "cat": "out_of_domain",
+  "ood": true
+ },
+ {
+  "q": "Bagaimana cara kerja fotosintesis pada tumbuhan?",
+  "cat": "out_of_domain",
+  "ood": true
+ },
+ {
+  "q": "Berapa harga saham Tesla hari ini?",
+  "cat": "out_of_domain",
+  "ood": true
+ },
+ {
+  "q": "Apa ibu kota negara Argentina?",
+  "cat": "out_of_domain",
+  "ood": true
+ },
+ {
+  "q": "dimana mengajukan cuti melahirkan?",
+  "cat": "colloquial",
+  "src": "hr_handbook.md",
+  "any": [
+   "HR Portal"
+  ]
+ },
+ {
+  "q": "cara ngajuin cuti nikah gimana?",
+  "cat": "colloquial",
+  "src": "hr_handbook.md",
+  "any": [
+   "14 hari kerja",
+   "undangan"
+  ]
+ },
+ {
+  "q": "mau cuti melahirkan, ngajuinnya kapan?",
+  "cat": "colloquial",
+  "src": "hr_handbook.md",
+  "any": [
+   "30 hari"
+  ]
+ }
+]

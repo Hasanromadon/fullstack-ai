@@ -1,0 +1,206 @@
+{
+ "name": "fresh_legal_tax",
+ "description": "KUHP Buku Kesatu, deck PMK 168/2023 (PPh 21 TER), himpunan UU perpajakan SDSN 2023. Dokumen berbahasa Indonesia bidang hukum/pajak.",
+ "docs": [
+  "01_KUHP.pdf",
+  "02_PMK168_PPh21_TER.pdf",
+  "03_SDSN_2023.pdf"
+ ],
+ "questions": [
+  {
+   "q": "Apa bunyi Pasal 1 ayat (1) KUHP tentang dapat tidaknya suatu perbuatan dipidana?",
+   "any": [
+    "kekuatan ketentuan perundang-undangan pidana yang telah ada"
+   ],
+   "doc": "KUHP"
+  },
+  {
+   "q": "Apa saja pidana pokok menurut Pasal 10 KUHP?",
+   "any": [
+    "pidana tutupan"
+   ],
+   "doc": "KUHP"
+  },
+  {
+   "q": "Berapa lama paling lama pidana penjara untuk waktu tertentu menurut Pasal 12 KUHP?",
+   "any": [
+    "lima belas tahun",
+    "15 tahun"
+   ],
+   "doc": "KUHP"
+  },
+  {
+   "q": "Berapa batas maksimum pidana kurungan jika ditambah karena perbarengan atau pengulangan menurut Pasal 18 KUHP?",
+   "any": [
+    "satu tahun empat bulan",
+    "1 tahun 4 bulan"
+   ],
+   "doc": "KUHP"
+  },
+  {
+   "q": "Di bawah umur berapa seseorang dianggap belum dewasa menurut Pasal 45 KUHP?",
+   "any": [
+    "enam belas tahun",
+    "16 tahun"
+   ],
+   "doc": "KUHP"
+  },
+  {
+   "q": "Bagaimana ketentuan Pasal 44 KUHP bagi orang yang jiwanya cacat dalam pertumbuhan atau terganggu karena penyakit?",
+   "any": [
+    "tidak dipidana"
+   ],
+   "doc": "KUHP"
+  },
+  {
+   "q": "Apa yang diatur dalam Pasal 49 KUHP?",
+   "any": [
+    "pembelaan terpaksa"
+   ],
+   "doc": "KUHP"
+  },
+  {
+   "q": "Kapan Peraturan Pemerintah Nomor 58 Tahun 2023 tentang tarif pemotongan PPh Pasal 21 mulai berlaku?",
+   "any": [
+    "1 januari 2024"
+   ],
+   "doc": "PMK168"
+  },
+  {
+   "q": "Status PTKP apa saja yang termasuk TER kategori A?",
+   "any": [
+    "tk/1"
+   ],
+   "doc": "PMK168"
+  },
+  {
+   "q": "Status PTKP apa yang termasuk TER kategori C?",
+   "any": [
+    "k/3"
+   ],
+   "doc": "PMK168"
+  },
+  {
+   "q": "Berapa tarif efektif harian untuk penghasilan bruto harian di atas Rp450 ribu sampai Rp2,5 juta?",
+   "any": [
+    "0,5%"
+   ],
+   "doc": "PMK168"
+  },
+  {
+   "q": "Berapa TER A untuk penghasilan bruto bulanan Rp32.400.001 sampai dengan Rp35.400.000?",
+   "any": [
+    "14,00%",
+    "14%"
+   ],
+   "doc": "PMK168"
+  },
+  {
+   "q": "Berapa TER A untuk penghasilan bruto bulanan Rp5.650.001 sampai dengan Rp5.950.000?",
+   "any": [
+    "0,50%",
+    "0,5%"
+   ],
+   "doc": "PMK168"
+  },
+  {
+   "q": "Pegawai tidak tetap dengan upah di atas Rp2.500.000 per hari dipotong PPh Pasal 21 dengan cara apa?",
+   "any": [
+    "50%"
+   ],
+   "doc": "PMK168"
+  },
+  {
+   "q": "Paling lama berapa bulan setelah akhir Tahun Pajak penyampaian SPT Tahunan PPh Wajib Pajak orang pribadi?",
+   "any": [
+    "3 (tiga) bulan",
+    "tiga bulan",
+    "3 bulan"
+   ],
+   "doc": "SDSN"
+  },
+  {
+   "q": "Paling lama berapa bulan setelah akhir Tahun Pajak penyampaian SPT Tahunan PPh Wajib Pajak badan?",
+   "any": [
+    "4 (empat) bulan",
+    "empat bulan",
+    "4 bulan"
+   ],
+   "doc": "SDSN"
+  },
+  {
+   "q": "Berapa tarif PPN yang mulai berlaku pada 1 April 2022?",
+   "any": [
+    "11%"
+   ],
+   "doc": "SDSN"
+  },
+  {
+   "q": "Berapa denda keterlambatan SPT Tahunan PPh Wajib Pajak badan?",
+   "any": [
+    "rp1.000.000",
+    "1.000.000"
+   ],
+   "doc": "SDSN"
+  },
+  {
+   "q": "Berapa tarif tetap Bea Meterai?",
+   "any": [
+    "rp10.000",
+    "10.000"
+   ],
+   "doc": "SDSN"
+  },
+  {
+   "q": "Berapa tarif PPh Wajib Pajak badan dalam negeri yang mulai berlaku pada tahun pajak 2022?",
+   "any": [
+    "22%"
+   ],
+   "doc": "SDSN"
+  },
+  {
+   "q": "Apa yang dimaksud dengan Nomor Pokok Wajib Pajak?",
+   "any": [
+    "sarana dalam administrasi perpajakan"
+   ],
+   "doc": "SDSN"
+  },
+  {
+   "q": "Berapa denda keterlambatan SPT Masa Pajak Pertambahan Nilai?",
+   "any": [
+    "rp500.000",
+    "500.000"
+   ],
+   "doc": "SDSN"
+  },
+  {
+   "q": "Berapa Nilai Jual Objek Pajak Tidak Kena Pajak untuk setiap Wajib Pajak?",
+   "any": [
+    "8.000.000",
+    "8 juta",
+    "delapan juta"
+   ],
+   "doc": "SDSN"
+  },
+  {
+   "q": "Siapa presiden pertama Amerika Serikat?",
+   "ood": true,
+   "doc": ""
+  },
+  {
+   "q": "Bagaimana cara membuat nasi goreng?",
+   "ood": true,
+   "doc": ""
+  },
+  {
+   "q": "Berapa jumlah hakim Mahkamah Konstitusi?",
+   "ood": true,
+   "doc": ""
+  },
+  {
+   "q": "Berapa tarif PPh Pasal 21 untuk karyawan di Singapura?",
+   "ood": true,
+   "doc": ""
+  }
+ ]
+}

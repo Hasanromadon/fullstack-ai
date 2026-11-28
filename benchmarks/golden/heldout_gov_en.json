@@ -1,0 +1,203 @@
+{
+ "name": "heldout_gov_en",
+ "description": "Laporan keuangan/kinerja pemerintah (LAKIN, LKPP) dan dokumen Inggris (IPCC, Stanford, survei LLM). Sudah dilihat berkali-kali selama perbaikan.",
+ "docs": [
+  "01_LAKIN_Kemenkeu_2023.pdf",
+  "02_LKPP_Audited_2023.pdf",
+  "03_Stanford_Opportunities_Risks_Foundation_Models.pdf",
+  "04_IPCC_AR6_Synthesis_Report_2023.pdf",
+  "05_Survey_Large_Language_Models_Arxiv.pdf"
+ ],
+ "questions": [
+  {
+   "q": "Berapa jumlah Sasaran Strategis dan Indikator Kinerja Utama dalam Perjanjian Kinerja Kementerian Keuangan Tahun 2023?",
+   "any": [
+    "43 indikator kinerja utama",
+    "43 indikator",
+    "43 iku"
+   ],
+   "doc": "LAKIN"
+  },
+  {
+   "q": "Berapa realisasi penerimaan pajak sampai triwulan IV 2023?",
+   "any": [
+    "1.867,87"
+   ],
+   "doc": "LAKIN"
+  },
+  {
+   "q": "Berapa target penerimaan pajak berdasarkan Perpres 75/2023?",
+   "any": [
+    "1.818,24"
+   ],
+   "doc": "LAKIN"
+  },
+  {
+   "q": "Berapa pagu BLU LPDP tahun 2023?",
+   "any": [
+    "9,98 triliun"
+   ],
+   "doc": "LAKIN"
+  },
+  {
+   "q": "Apa visi Kementerian Keuangan?",
+   "any": [
+    "kompetitif, inklusif, dan berkeadilan"
+   ],
+   "doc": "LAKIN"
+  },
+  {
+   "q": "Berapa total aset pemerintah pusat per 31 Desember 2023?",
+   "any": [
+    "13.072,80"
+   ],
+   "doc": "LKPP"
+  },
+  {
+   "q": "Berapa realisasi pendapatan negara tahun 2023?",
+   "any": [
+    "2.783,93"
+   ],
+   "doc": "LKPP"
+  },
+  {
+   "q": "Berapa realisasi defisit anggaran tahun 2023?",
+   "any": [
+    "337,29"
+   ],
+   "doc": "LKPP"
+  },
+  {
+   "q": "Berapa SiLPA tahun 2023?",
+   "any": [
+    "19,38",
+    "19,37"
+   ],
+   "doc": "LKPP"
+  },
+  {
+   "q": "Berapa realisasi pendapatan perpajakan tahun 2023?",
+   "any": [
+    "2.154,21"
+   ],
+   "doc": "LKPP"
+  },
+  {
+   "q": "How much higher was global surface temperature in 2011-2020 than in 1850-1900?",
+   "any": [
+    "1.09"
+   ],
+   "doc": "IPCC"
+  },
+  {
+   "q": "How many people live in contexts that are highly vulnerable to climate change?",
+   "any": [
+    "3.3 to 3.6 billion",
+    "3.3-3.6 billion"
+   ],
+   "doc": "IPCC"
+  },
+  {
+   "q": "What was the atmospheric CO2 concentration in 2019?",
+   "any": [
+    "410"
+   ],
+   "doc": "IPCC"
+  },
+  {
+   "q": "By when do pathways limiting warming to 1.5C with no or limited overshoot reach net zero CO2?",
+   "any": [
+    "early 2050s"
+   ],
+   "doc": "IPCC"
+  },
+  {
+   "q": "Berapa kenaikan rata-rata permukaan laut global antara 1901 dan 2018 menurut laporan IPCC?",
+   "any": [
+    "0.20",
+    "0,20",
+    "20 cm"
+   ],
+   "doc": "IPCC"
+  },
+  {
+   "q": "What two words summarize the significance of foundation models?",
+   "any": [
+    "emergence and homogenization",
+    "emergence dan homogenization"
+   ],
+   "doc": "Stanford"
+  },
+  {
+   "q": "How many parameters does GPT-3 have?",
+   "any": [
+    "175 billion",
+    "175b",
+    "175 miliar"
+   ],
+   "doc": "Stanford"
+  },
+  {
+   "q": "How is a foundation model defined?",
+   "any": [
+    "trained on broad data"
+   ],
+   "doc": "Stanford"
+  },
+  {
+   "q": "Sebutkan contoh foundation model yang disebut dalam laporan Stanford.",
+   "any": [
+    "clip"
+   ],
+   "doc": "Stanford"
+  },
+  {
+   "q": "What are the three typical emergent abilities of LLMs?",
+   "any": [
+    "step-by-step reasoning"
+   ],
+   "doc": "Survey"
+  },
+  {
+   "q": "Which GPT model exhibited strong in-context learning ability?",
+   "any": [
+    "gpt-3"
+   ],
+   "doc": "Survey"
+  },
+  {
+   "q": "What four major aspects of LLMs does the survey focus on?",
+   "any": [
+    "adaptation tuning"
+   ],
+   "doc": "Survey"
+  },
+  {
+   "q": "What are the four development stages of language models?",
+   "any": [
+    "neural language models"
+   ],
+   "doc": "Survey"
+  },
+  {
+   "q": "Siapa pemenang Piala Dunia FIFA 2022?",
+   "ood": true,
+   "doc": ""
+  },
+  {
+   "q": "Bagaimana resep rendang yang enak?",
+   "ood": true,
+   "doc": ""
+  },
+  {
+   "q": "What is the capital city of Australia?",
+   "ood": true,
+   "doc": ""
+  },
+  {
+   "q": "Berapa jumlah pegawai Mahkamah Agung?",
+   "ood": true,
+   "doc": ""
+  }
+ ]
+}

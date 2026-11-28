@@ -1,0 +1,30 @@
+# OS Files
+.DS_Store
+
+# Virtual environment
+.venv/
+__pycache__/
+*.pyc
+
+# Environment secrets
+.env
+.env.local
+
+# Database & caches
+*.db
+*.sqlite
+.chroma/
+data/*.jsonl
+data/staging/
+
+# Model ML yang diunduh (reranker ONNX) - jangan di-commit
+data/models/
+backups/
+benchmarks/results/
+
+# Instruksi agen AI (lokal, tidak dibagikan)
+CLAUDE.md
+GEMINI.md
+AGENTS.md
+.claude/
+.gemini/

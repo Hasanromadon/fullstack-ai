@@ -1,0 +1,208 @@
+{
+ "name": "fresh_sop_pdp",
+ "description": "Set baru dari dokumen yang belum pernah dilihat pipeline: pedoman SOP (PermenPAN 35/2012), panduan kesiapan UU PDP, artikel hukum PDP. Disaring dari draf otomatis oleh saya (bukan pemeriksaan manusia); kunci jawaban pendek ditambahkan. Dua kunci dilonggarkan setelah run pertama (jawaban benar dengan ejaan berbeda); sisanya ditulis sebelum melihat keluaran.",
+ "docs": [
+  "01_PermenPAN_35_2012_SOP.pdf",
+  "02_Panduan_Kesiapan_UU_PDP.pdf",
+  "03_Artikel_Kepastian_Hukum_PDP.pdf"
+ ],
+ "questions": [
+  {
+   "q": "Apa contoh SOP Administrasi yang disebutkan dalam pedoman penyusunan SOP AP?",
+   "any": [
+    "Pengujian Sampel"
+   ],
+   "doc": "SOP"
+  },
+  {
+   "q": "Berapa lama kurun waktu pelaksanaan evaluasi SOP AP secara reguler?",
+   "any": [
+    "1 (satu) tahun",
+    "1 tahun",
+    "satu tahun"
+   ],
+   "doc": "SOP"
+  },
+  {
+   "q": "Apa istilah yang digunakan untuk menyebut pimpinan sebagai aktor inti perubahan dalam penyusunan SOP AP?",
+   "any": [
+    "agent of change"
+   ],
+   "doc": "SOP"
+  },
+  {
+   "q": "Berapa batas maksimal jumlah langkah yang umumnya dimiliki dalam prosedur simple steps?",
+   "any": [
+    "kurang dari 10",
+    "kurang dari sepuluh",
+    "sepuluh langkah"
+   ],
+   "doc": "SOP"
+  },
+  {
+   "q": "Apa yang dimaksud dengan Tanggal Efektif dalam bagian identitas SOP AP?",
+   "any": [
+    "tanggal mulai diberlakukan"
+   ],
+   "doc": "SOP"
+  },
+  {
+   "q": "Siapa yang menetapkan Dokumen SOP AP Kementerian/Lembaga/Pemerintah Daerah?",
+   "any": [
+    "Pimpinan Lembaga",
+    "Kepala Daerah"
+   ],
+   "doc": "SOP"
+  },
+  {
+   "q": "Apa empat komponen utama yang harus dipertimbangkan dalam program pelatihan pemahaman SOP AP?",
+   "any": [
+    "alih informasi"
+   ],
+   "doc": "SOP"
+  },
+  {
+   "q": "Apa dua unsur utama yang dimiliki dokumen SOP sesuai anatominya?",
+   "any": [
+    "Unsur Dokumentasi"
+   ],
+   "doc": "SOP"
+  },
+  {
+   "q": "Apa istilah yang digunakan untuk fungsi bantuan teknis dalam struktur organisasi pemerintah?",
+   "any": [
+    "techno-structure"
+   ],
+   "doc": "SOP"
+  },
+  {
+   "q": "Berapa jumlah simbol flowcharts yang digunakan dalam SOP AP?",
+   "any": [
+    "lima",
+    "5 (lima)"
+   ],
+   "doc": "SOP"
+  },
+  {
+   "q": "Menurut UU PDP, informasi tentang apa yang termasuk bukan data pribadi?",
+   "any": [
+    "telah meninggal"
+   ],
+   "doc": "Panduan"
+  },
+  {
+   "q": "Apa kepanjangan dari istilah RoPA yang tercantum dalam daftar tindakan?",
+   "any": [
+    "Record of Processing Activit"
+   ],
+   "doc": "Panduan"
+  },
+  {
+   "q": "Berapa persen kewajiban Pengendali Data Pribadi yang harus dipenuhi sebagai kriteria sukses dalam PDP?",
+   "any": [
+    "100%"
+   ],
+   "doc": "Panduan"
+  },
+  {
+   "q": "Berapa maksimal pidana penjara yang diancamkan bagi pelaku yang membuat Data Pribadi palsu atau sengaja memalsukan Data Pribadi?",
+   "any": [
+    "6 th",
+    "6 tahun",
+    "enam tahun"
+   ],
+   "doc": "Panduan"
+  },
+  {
+   "q": "Apa dua entitas yang termasuk dalam kategori Badan Usaha menurut UU PDP?",
+   "any": [
+    "Perusahaan Swasta"
+   ],
+   "doc": "Panduan"
+  },
+  {
+   "q": "Menurut Voigt dan Bussche, keberadaan lembaga pengawas bersifat esensial bagi negara yang mengadopsi model pengaturan dari mana?",
+   "any": [
+    "Uni Eropa"
+   ],
+   "doc": "Artikel"
+  },
+  {
+   "q": "Pada tanggal berapa UU PDP disahkan?",
+   "any": [
+    "17 Oktober 2022"
+   ],
+   "doc": "Artikel"
+  },
+  {
+   "q": "Berapa jumlah data pelanggan PLN yang mencakup identitas pelanggan hingga informasi penggunaan listrik yang diduga bocor pada 19 Agustus 2022?",
+   "any": [
+    "17 juta"
+   ],
+   "doc": "Artikel"
+  },
+  {
+   "q": "Berapa besaran maksimal denda administratif yang dapat dikenakan atas pelanggaran kewajiban pengendali atau prosesor dalam UU PDP?",
+   "any": [
+    "2 (dua) persen",
+    "2 persen",
+    "2%",
+    "dua persen"
+   ],
+   "doc": "Artikel"
+  },
+  {
+   "q": "Menurut UU PDP, entitas apa yang dilindungi dalam mekanisme pelindungan data privasi?",
+   "any": [
+    "orang perorangan"
+   ],
+   "doc": "Artikel"
+  },
+  {
+   "q": "Pendekatan apa yang digunakan dalam kerangka pikir penelitian hukum normatif tersebut?",
+   "any": [
+    "statute approach",
+    "perundang-undangan"
+   ],
+   "doc": "Artikel"
+  },
+  {
+   "q": "Menurut Gustav Radbruch, asas apa yang dianggap sebagai asas utama agar tercipta kejelasan terhadap peraturan hukum?",
+   "any": [
+    "kepastian hukum"
+   ],
+   "doc": "Artikel"
+  },
+  {
+   "q": "Berapa harga penawaran yang diajukan Bjorka untuk 3,2 miliar data yang diklaim berasal dari aplikasi Peduli Lindungi?",
+   "any": [
+    "100.000",
+    "USD100.000"
+   ],
+   "doc": "Artikel"
+  },
+  {
+   "q": "Berapa jumlah data pengguna BPJS Kesehatan yang dijual di situs forum online Raidforums.com?",
+   "any": [
+    "279 juta"
+   ],
+   "doc": "Artikel"
+  },
+  {
+   "q": "Siapa presiden pertama Amerika Serikat?",
+   "ood": true
+  },
+  {
+   "q": "Apa resep rendang yang autentik?",
+   "ood": true
+  },
+  {
+   "q": "Berapa tinggi Gunung Everest?",
+   "ood": true
+  },
+  {
+   "q": "Siapa pemenang Piala Dunia FIFA 2018?",
+   "ood": true
+  }
+ ]
+}
