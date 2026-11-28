@@ -69,3 +69,10 @@ konkurensi 4 memberi sekitar 1,8 kali throughput dengan latensi median sekitar 2
 Bawaan `nomic-embed-text` (768 dimensi). Mengganti model atau dimensi (`EMBEDDING_MODEL`, `EMBEDDING_DIMENSION`) memakai
 koleksi Qdrant bernama berbeda, sehingga dokumen harus di-ingest ulang. bge-m3 pernah diukur dan tidak memberi keunggulan yang
 jelas pada set kita.
+
+## Cache semantik dan nama koleksi
+Cache semantik mengikuti koleksi dokumen: dengan `QDRANT_COLLECTION` bawaan (`enterprise_knowledge`) cache bernama
+`semantic_cache`; dengan koleksi lain, cache bernama `semantic_cache_<nama_koleksi>`, dan versi embedding non-bawaan ikut
+ditambahkan ke namanya. Jawaban cache satu koleksi tidak pernah dipakai koleksi lain, sehingga server uji pada koleksi sementara
+tidak menyentuh cache produksi. Mengganti `QDRANT_COLLECTION` pada deployment yang sudah berjalan berarti mulai dengan cache
+kosong (cache otomatis dibangun ulang).

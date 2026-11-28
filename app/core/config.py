@@ -1,3 +1,5 @@
+import re
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from pathlib import Path
 from typing import Dict, List, Optional
@@ -102,11 +104,15 @@ class Settings(BaseSettings):
 
     @property
     def resolved_cache_collection_name(self) -> str:
-        """Koleksi cache semantik berversi jika model/dimensi diubah dari default 768."""
-        if self.EMBEDDING_MODEL == "nomic-embed-text" and self.EMBEDDING_DIMENSION == 768:
-            return self.QDRANT_CACHE_COLLECTION
-        sanitized_model = self.EMBEDDING_MODEL.replace("-", "_").replace(":", "_").replace(".", "_")
-        return f"{self.QDRANT_CACHE_COLLECTION}_{sanitized_model}_{self.EMBEDDING_DIMENSION}"
+        """Koleksi cache semantik. Berversi bila model/dimensi embedding diubah dari default 768, dan mengikuti
+        QDRANT_COLLECTION bila koleksi dokumen bukan yang bawaan: jawaban cache satu koleksi tidak boleh dipakai koleksi lain."""
+        name = self.QDRANT_CACHE_COLLECTION
+        if not (self.EMBEDDING_MODEL == "nomic-embed-text" and self.EMBEDDING_DIMENSION == 768):
+            sanitized_model = self.EMBEDDING_MODEL.replace("-", "_").replace(":", "_").replace(".", "_")
+            name = f"{name}_{sanitized_model}_{self.EMBEDDING_DIMENSION}"
+        if self.QDRANT_COLLECTION != type(self).model_fields["QDRANT_COLLECTION"].default:
+            name = f"{name}_{re.sub(r'[^A-Za-z0-9_]', '_', self.QDRANT_COLLECTION)}"
+        return name
 
     # Native Qdrant Hybrid Sparse Retrieval
     HYBRID_SPARSE_ENABLED: bool = True
