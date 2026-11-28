@@ -19,6 +19,7 @@ export interface RAGQueryRequest {
   top_k?: number;
   candidate_k?: number;
   session_id?: string;
+  tenant_id?: string;
 }
 
 export interface RAGQueryResponse {
@@ -42,6 +43,19 @@ export interface IngestJobResponse {
   rejected_chunks: number;
   security_warnings: string[];
   error_message?: string;
+}
+
+export interface IndexedDocument {
+  source: string;
+  tenant_id: string | null;
+  chunks: number;
+  pages: number;
+  file_type: string | null;
+}
+
+export interface DocumentListData {
+  total: number;
+  documents: IndexedDocument[];
 }
 
 export interface ChatMessage {

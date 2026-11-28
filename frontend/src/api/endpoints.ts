@@ -1,5 +1,6 @@
 import { apiClient } from './client';
 import { notifyAuthRequired, withApiKey } from './auth';
+import { getTenantId } from './tenant';
 import type {
   StandardResponse,
   HealthStatus,
@@ -10,6 +11,7 @@ import type {
   RAGQueryResponse,
   RAGQueryRequest,
   IngestJobResponse,
+  DocumentListData,
   FeedbackRecord,
   FeedbackStats,
   StreamChunk,
@@ -17,6 +19,12 @@ import type {
 } from '../types';
 
 const BASE_PREFIX = '/api/v1';
+
+/** Tenant aktif sebagai parameter opsional; kosong berarti tidak mengirim apa pun. */
+function tenantParam(): string {
+  const tenant = getTenantId();
+  return tenant ? `?tenant_id=${encodeURIComponent(tenant)}` : '';
+}
 
 export const healthApi = {
   check: () => apiClient<StandardResponse<HealthStatus>>(`${BASE_PREFIX}/health`),
@@ -93,7 +101,7 @@ export const ragApi = {
   query: (req: RAGQueryRequest) =>
     apiClient<StandardResponse<RAGQueryResponse>>(`${BASE_PREFIX}/rag/query`, {
       method: 'POST',
-      body: JSON.stringify(req),
+      body: JSON.stringify({ tenant_id: getTenantId() || undefined, ...req }),
     }),
 
   stream: async (
@@ -107,7 +115,7 @@ export const ragApi = {
         'Content-Type': 'application/json',
         'X-Correlation-ID': `rag-stream-${Math.random().toString(36).substring(2, 9)}`,
       })),
-      body: JSON.stringify(req),
+      body: JSON.stringify({ tenant_id: getTenantId() || undefined, ...req }),
       signal,
     });
 
@@ -147,10 +155,25 @@ export const ragApi = {
   uploadFile: (file: File) => {
     const formData = new FormData();
     formData.append('file', file);
+    const tenant = getTenantId();
+    if (tenant) formData.append('tenant_id', tenant);
     return apiClient<StandardResponse<IngestJobResponse>>(`${BASE_PREFIX}/rag/ingest/file`, {
       method: 'POST',
       body: formData,
     });
+  },
+
+  listDocuments: () =>
+    apiClient<StandardResponse<DocumentListData>>(`${BASE_PREFIX}/rag/documents${tenantParam()}`),
+
+  /** `tenant` adalah tenant pemilik dokumen (dari daftar), bukan tenant aktif: daftar admin mencakup semua tenant. */
+  deleteDocument: (source: string, tenant?: string | null) => {
+    const params = new URLSearchParams({ source });
+    if (tenant) params.set('tenant_id', tenant);
+    return apiClient<StandardResponse<{ source: string; chunks_deleted: number }>>(
+      `${BASE_PREFIX}/rag/documents?${params.toString()}`,
+      { method: 'DELETE' }
+    );
   },
 
   getJobStatus: (jobId: string) =>

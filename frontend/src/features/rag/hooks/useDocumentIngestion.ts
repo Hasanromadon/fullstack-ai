@@ -1,9 +1,11 @@
-import { useState } from 'react';
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useEffect, useState } from 'react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ragApi } from '../../../api/endpoints';
 import type { IngestJobResponse } from '../../../types';
+import { DOCUMENTS_QUERY_KEY } from './useDocuments';
 
 export function useDocumentIngestion() {
+  const queryClient = useQueryClient();
   const [activeJobId, setActiveJobId] = useState<string | null>(null);
 
   const uploadMutation = useMutation({
@@ -28,6 +30,12 @@ export function useDocumentIngestion() {
       return 2000;
     },
   });
+
+  const jobStatus = jobQuery.data?.data?.status;
+  useEffect(() => {
+    // Dokumen baru muncul di katalog begitu ingest selesai
+    if (jobStatus === 'COMPLETED') void queryClient.invalidateQueries({ queryKey: [DOCUMENTS_QUERY_KEY] });
+  }, [jobStatus, queryClient]);
 
   const reset = () => {
     setActiveJobId(null);

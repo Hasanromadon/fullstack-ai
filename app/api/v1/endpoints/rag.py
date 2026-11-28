@@ -227,6 +227,26 @@ async def get_ingest_job_status(
         data=job
     )
 
+@router.get(
+    "/documents",
+    summary="Daftar dokumen yang terindeks (per tenant)",
+)
+async def list_documents(
+    tenant_id: Optional[str] = None,
+    rag_service: RAGService = Depends(get_rag_service),
+    principal: Principal = Depends(get_principal),
+):
+    """Kunci terikat tenant hanya melihat dokumen tenant-nya. Kunci admin tanpa `tenant_id` melihat semua tenant."""
+    if principal.is_admin and not tenant_id:
+        documents = await rag_service.list_documents(None, all_tenants=True)
+    else:
+        documents = await rag_service.list_documents(tenant_for(principal, tenant_id), all_tenants=False)
+    return StandardResponse(
+        success=True,
+        message=f"{len(documents)} dokumen terindeks.",
+        data={"total": len(documents), "documents": documents},
+    )
+
 @router.delete(
     "/documents",
     summary="Hapus satu dokumen (seluruh chunk) beserta cache jawaban yang bersumber darinya",

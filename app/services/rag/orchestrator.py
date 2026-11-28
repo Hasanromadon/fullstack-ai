@@ -150,6 +150,49 @@ class RAGService:
             except Exception as exc:
                 logger.warning(f"Pembersihan chunk lama untuk '{src}' (tenant={tenant}) gagal: {exc}")
 
+    async def list_documents(self, tenant_id: Optional[str] = None, all_tenants: bool = False) -> List[dict]:
+        """Daftar dokumen terindeks per (sumber, tenant): jumlah chunk, jumlah halaman berbeda, dan tipe berkas.
+
+        `all_tenants=True` mencakup semua tenant (untuk admin); selain itu hanya `tenant_id` tersebut
+        (None = dokumen tanpa tenant). Penampung inisialisasi koleksi tidak dihitung.
+        """
+        from qdrant_client.http import models as q_models
+
+        await self.ensure_initialized()
+        flt = None
+        if not all_tenants:
+            cond = (
+                q_models.FieldCondition(key="metadata.tenant_id", match=q_models.MatchValue(value=tenant_id))
+                if tenant_id
+                else q_models.IsEmptyCondition(is_empty=q_models.PayloadField(key="metadata.tenant_id"))
+            )
+            flt = q_models.Filter(must=[cond])
+
+        groups: dict = {}
+        offset = None
+        while True:
+            points, offset = await self.async_client.scroll(
+                collection_name=self.collection_name, scroll_filter=flt, limit=1000, offset=offset,
+                with_payload=["metadata.source", "metadata.tenant_id", "metadata.page", "metadata.file_type"],
+                with_vectors=False,
+            )
+            for point in points:
+                meta = (point.payload or {}).get("metadata") or {}
+                source = meta.get("source")
+                if not source or source == "_placeholder":
+                    continue
+                entry = groups.setdefault((source, meta.get("tenant_id")), {"chunks": 0, "pages": set(), "file_type": None})
+                entry["chunks"] += 1
+                if meta.get("page") is not None:
+                    entry["pages"].add(meta["page"])
+                entry["file_type"] = entry["file_type"] or meta.get("file_type")
+            if offset is None:
+                break
+        return [
+            {"source": src, "tenant_id": tenant, "chunks": v["chunks"], "pages": len(v["pages"]), "file_type": v["file_type"]}
+            for (src, tenant), v in sorted(groups.items(), key=lambda kv: (kv[0][0], kv[0][1] or ""))
+        ]
+
     async def delete_source(self, source: str, tenant_id: Optional[str] = None) -> int:
         """Hapus seluruh chunk satu dokumen (per tenant) dan cache jawaban yang bersumber darinya.
 

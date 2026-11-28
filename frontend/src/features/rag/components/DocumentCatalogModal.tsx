@@ -1,82 +1,25 @@
 import { useState } from 'react';
-import { FileText, UploadCloud, X, ShieldCheck, Search, CheckCircle2, FileCode2 } from 'lucide-react';
+import { FileText, UploadCloud, X, ShieldCheck, Search, FileCode2, Trash2, Loader2, RefreshCw } from 'lucide-react';
 import { IngestionDropzone } from './IngestionDropzone';
+import { useDocuments } from '../hooks/useDocuments';
+import { getTenantId } from '../../../api/tenant';
 
 interface DocumentCatalogModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-interface CatalogDoc {
-  name: string;
-  category: string;
-  format: 'PDF' | 'Markdown' | 'TXT';
-  pages: number;
-  effectiveDate: string;
-  indexedDate: string;
-  summary: string;
-}
-
-const OFFICIAL_DOCS: CatalogDoc[] = [
-  {
-    name: 'DAFTAR-UMK-TAHUN-2026.pdf',
-    category: 'Regulasi Pengupahan & UMK',
-    format: 'PDF',
-    pages: 2,
-    effectiveDate: '2026-11-21',
-    indexedDate: '2026-11-23',
-    summary: 'Daftar resmi Upah Minimum Kabupaten/Kota (UMK) Tahun 2026 untuk 82 entitas wilayah di 10 provinsi.',
-  },
-  {
-    name: 'Buku Pedoman Karyawan 2026.pdf',
-    category: 'SDM & Kebijakan Internal',
-    format: 'PDF',
-    pages: 45,
-    effectiveDate: '2026-01-15',
-    indexedDate: '2026-11-23',
-    summary: 'Pedoman hak cuti tahunan, tata tertib kerja, jam operasional kantor, dan fasilitas kesejahteraan.',
-  },
-  {
-    name: 'PMK_168_Tahun_2023_Tentang_PPh_Pasal_21_TER.pdf',
-    category: 'Regulasi Perpajakan Nasional',
-    format: 'PDF',
-    pages: 52,
-    effectiveDate: '2024-01-01',
-    indexedDate: '2026-11-23',
-    summary: 'Aturan pemotongan PPh 21 dengan skema Tarif Efektif Rata-rata (TER) harian dan bulanan.',
-  },
-  {
-    name: 'SDSN_2023_7.1_0.pdf',
-    category: 'Perundang-Undangan Resmi',
-    format: 'PDF',
-    pages: 180,
-    effectiveDate: '2023-12-20',
-    indexedDate: '2026-11-23',
-    summary: 'Susunan Dalam Satu Naskah Undang-Undang Perpajakan edisi terkodifikasi resmi.',
-  },
-  {
-    name: 'aturan_cuti_spesial.md',
-    category: 'Kebijakan Spesial HR',
-    format: 'Markdown',
-    pages: 1,
-    effectiveDate: '2026-02-10',
-    indexedDate: '2026-11-23',
-    summary: 'Ketentuan cuti berbayar untuk acara pernikahan, duka cita, dan persalinan.',
-  },
-];
-
 export function DocumentCatalogModal({ isOpen, onClose }: DocumentCatalogModalProps) {
   const [activeSubTab, setActiveSubTab] = useState<'catalog' | 'upload'>('catalog');
   const [search, setSearch] = useState('');
+  const [confirming, setConfirming] = useState<string | null>(null);
+  const { documents, isLoading, error, refetch, remove, removing, removeError } = useDocuments(isOpen);
+  const tenant = getTenantId();
 
   if (!isOpen) return null;
 
-  const filteredDocs = OFFICIAL_DOCS.filter(
-    (d) =>
-      d.name.toLowerCase().includes(search.toLowerCase()) ||
-      d.category.toLowerCase().includes(search.toLowerCase()) ||
-      d.summary.toLowerCase().includes(search.toLowerCase())
-  );
+  const needle = search.trim().toLowerCase();
+  const filteredDocs = documents.filter((d) => d.source.toLowerCase().includes(needle));
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
@@ -89,10 +32,10 @@ export function DocumentCatalogModal({ isOpen, onClose }: DocumentCatalogModalPr
             </div>
             <div>
               <h3 className="font-semibold text-slate-100 text-sm">
-                Pengelolaan & Katalog Dokumen Resmi
+                Pengelolaan Dokumen
               </h3>
               <p className="text-[10px] text-slate-400">
-                Arsip Terindeks Resmi & Fasilitas Unggah Dokumen Internal
+                Dokumen yang terindeks di server dan unggah berkas baru
               </p>
             </div>
           </div>
@@ -118,7 +61,7 @@ export function DocumentCatalogModal({ isOpen, onClose }: DocumentCatalogModalPr
             }`}
           >
             <FileCode2 className="w-3.5 h-3.5" />
-            <span>Dokumen Terindeks ({OFFICIAL_DOCS.length})</span>
+            <span>Dokumen Terindeks ({documents.length})</span>
           </button>
 
           <button
@@ -145,53 +88,101 @@ export function DocumentCatalogModal({ isOpen, onClose }: DocumentCatalogModalPr
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Cari nama dokumen, kategori regulasi, atau kata kunci..."
+                placeholder="Cari nama dokumen..."
                 className="w-full bg-slate-950/80 border border-slate-800 rounded-lg pl-8 pr-3 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-500/50"
               />
             </div>
 
-            {/* Document List Cards */}
+            <div className="flex items-center justify-between text-[10px] text-slate-500">
+              <span>{tenant ? `Tenant: ${tenant}` : 'Tenant: semua (atau sesuai kunci)'}</span>
+              <button
+                type="button"
+                onClick={() => void refetch()}
+                className="inline-flex items-center gap-1 text-slate-400 hover:text-slate-200"
+              >
+                <RefreshCw className="w-3 h-3" /> Muat ulang
+              </button>
+            </div>
+
+            {isLoading && (
+              <div className="py-8 flex items-center justify-center gap-2 text-xs text-slate-500">
+                <Loader2 className="w-3.5 h-3.5 animate-spin" /> Memuat daftar dokumen...
+              </div>
+            )}
+
+            {error && (
+              <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/20 text-[11px] text-rose-300">
+                Gagal memuat daftar dokumen: {error.message}
+              </div>
+            )}
+
+            {removeError && (
+              <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/20 text-[11px] text-rose-300">
+                Gagal menghapus dokumen: {removeError.message}
+              </div>
+            )}
+
             <div className="space-y-2">
-              {filteredDocs.map((doc) => (
-                <div
-                  key={doc.name}
-                  className="p-3 rounded-xl bg-slate-950/60 border border-slate-800 hover:border-slate-700 transition space-y-1.5"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span className="font-mono text-slate-200 text-xs font-semibold truncate">
-                        {doc.name}
-                      </span>
-                      <span className="px-1.5 py-0.2 rounded bg-slate-800 text-slate-400 font-mono text-[9px] shrink-0">
-                        {doc.format} • {doc.pages} Hal
-                      </span>
-                    </div>
+              {filteredDocs.map((doc) => {
+                const rowKey = `${doc.tenant_id ?? ''}::${doc.source}`;
+                const isRemoving = removing?.source === doc.source && removing?.tenant_id === doc.tenant_id;
+                return (
+                  <div
+                    key={rowKey}
+                    className="p-3 rounded-xl bg-slate-950/60 border border-slate-800 hover:border-slate-700 transition"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="font-mono text-slate-200 text-xs font-semibold truncate" title={doc.source}>
+                          {doc.source}
+                        </p>
+                        <p className="text-[10px] text-slate-500 font-mono mt-0.5">
+                          {(doc.file_type ?? 'berkas').toUpperCase()}
+                          {doc.pages > 0 ? ` • ${doc.pages} halaman` : ''} • {doc.chunks} potongan
+                          {doc.tenant_id ? ` • tenant ${doc.tenant_id}` : ''}
+                        </p>
+                      </div>
 
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-medium">
-                        <CheckCircle2 className="w-3 h-3" />
-                        Terverifikasi
-                      </span>
+                      {confirming === rowKey ? (
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <button
+                            type="button"
+                            disabled={isRemoving}
+                            onClick={() => { remove({ source: doc.source, tenant_id: doc.tenant_id }); setConfirming(null); }}
+                            className="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-semibold"
+                          >
+                            Hapus
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setConfirming(null)}
+                            className="px-2.5 py-1 rounded-lg text-slate-400 hover:text-slate-200 text-[11px]"
+                          >
+                            Batal
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled={isRemoving}
+                          onClick={() => setConfirming(rowKey)}
+                          className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-slate-800 transition shrink-0"
+                          title={`Hapus ${doc.source}`}
+                          aria-label={`Hapus ${doc.source}`}
+                        >
+                          {isRemoving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
+                        </button>
+                      )}
                     </div>
                   </div>
+                );
+              })}
 
-                  <p className="text-[11px] text-slate-400 leading-relaxed font-sans">
-                    {doc.summary}
-                  </p>
-
-                  <div className="flex items-center justify-between pt-1 border-t border-slate-800/40 text-[10px] text-slate-500 font-mono">
-                    <span>Kategori: {doc.category}</span>
-                    <div className="flex items-center gap-2">
-                      <span>Terbit: {doc.effectiveDate}</span>
-                      <span className="text-emerald-400 font-medium">• Diindeks: {doc.indexedDate}</span>
-                    </div>
-                  </div>
-                </div>
-              ))}
-
-              {filteredDocs.length === 0 && (
+              {!isLoading && !error && filteredDocs.length === 0 && (
                 <div className="py-8 text-center text-xs text-slate-500">
-                  Tidak ditemukan dokumen yang cocok dengan kata kunci &quot;{search}&quot;.
+                  {documents.length === 0
+                    ? 'Belum ada dokumen terindeks. Unggah berkas pada tab "Unggah Berkas Baru".'
+                    : `Tidak ada dokumen yang cocok dengan "${search}".`}
                 </div>
               )}
             </div>

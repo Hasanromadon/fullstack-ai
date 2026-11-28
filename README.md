@@ -121,6 +121,10 @@ curl -X POST localhost:8000/api/v1/rag/ingest/file \
 # Cek status job
 curl -H "X-API-Key: $API_KEY" localhost:8000/api/v1/rag/ingest/jobs/<job_id>
 
+# Daftar dokumen terindeks (kunci admin tanpa tenant_id melihat semua tenant) dan hapus satu dokumen
+curl -H "X-API-Key: $API_KEY" "localhost:8000/api/v1/rag/documents?tenant_id=perusahaan-a"
+curl -X DELETE -H "X-API-Key: $API_KEY" "localhost:8000/api/v1/rag/documents?source=dokumen.pdf&tenant_id=perusahaan-a"
+
 # Tanya
 curl -X POST localhost:8000/api/v1/rag/query \
   -H "X-API-Key: $API_KEY" -H "Content-Type: application/json" \
