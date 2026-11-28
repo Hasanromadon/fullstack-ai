@@ -212,6 +212,11 @@ repositori, bukan lewat issue publik.
 Issue dan pull request diterima. Sebelum mengirim perubahan pada retrieval, skor, atau parser, jalankan benchmark pada
 set yang belum dipakai untuk menyetel dan sertakan hasilnya; selisih 1-2 pertanyaan pada set kecil adalah noise.
 
+## Tentang proyek
+
+Proyek ini diprakarsai oleh Hasan Romadon untuk kebutuhan tanya jawab dokumen berbahasa Indonesia yang berjalan lokal.
+Dikembangkan dengan bantuan asisten AI; arah, keputusan, dan peninjauan ada pada penulis.
+
 ## Lisensi
 
 MIT. Lihat [LICENSE](LICENSE).
