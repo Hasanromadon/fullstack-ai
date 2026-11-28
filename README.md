@@ -2,6 +2,10 @@
 
 [![CI](https://github.com/Hasanromadon/local-rag-id/actions/workflows/ci.yml/badge.svg)](https://github.com/Hasanromadon/local-rag-id/actions/workflows/ci.yml)
 
+![Demo: pertanyaan pertama diproses penuh, parafrasenya dijawab dari cache semantik](docs/demo.gif)
+
+*Demo dipercepat 1,5 kali, memakai dokumen contoh bawaan. Pertanyaan pertama diproses penuh (5,4 detik); parafrasenya dijawab dari cache semantik dalam 10 ms. Jawaban selalu menyertakan rujukan halaman.*
+
 RAG (retrieval-augmented generation) berbahasa Indonesia yang berjalan lokal, ditujukan untuk model kecil
 (bawaan: `qwen3.5:4b` lewat Ollama). Pengguna mengunggah dokumen (PDF, Office, gambar, CSV), lalu bertanya; jawaban
 harus berpijak pada dokumen, disertai rujukan halaman, dan ditolak bila bukti tidak cukup.
