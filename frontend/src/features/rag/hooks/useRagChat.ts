@@ -54,6 +54,7 @@ export function useRagChat() {
       let accumulatedText = '';
       let collectedSources: SourceDocument[] = [];
       let isCacheHit = false;
+      let cacheLookupMs: number | undefined;
 
       try {
         await ragApi.stream(
@@ -86,6 +87,7 @@ export function useRagChat() {
               );
             } else if (event.stage === 'token') {
               accumulatedText += event.token;
+              if (isCacheHit && event.ttft_ms !== undefined) cacheLookupMs = event.ttft_ms;
               setMessages((prev) =>
                 prev.map((msg) =>
                   msg.id === assistantMsgId
@@ -127,6 +129,7 @@ export function useRagChat() {
                           retrieval_ms: 0,
                           rerank_ms: 0,
                           llm_ms: 0,
+                          cache_lookup_ms: isCacheHit ? (cacheLookupMs ?? event.total_ms) : undefined,
                         },
                       }
                     : msg
