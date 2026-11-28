@@ -84,6 +84,10 @@ async def test_spa_path_traversal_must_not_leak_absolute_repo_path():
     assert "Local RAG ID" in body
 
 
+@pytest.mark.skipif(
+    not (Path(__file__).resolve().parents[1] / "frontend" / "dist" / "favicon.svg").is_file(),
+    reason="butuh build frontend (frontend/dist)",
+)
 @pytest.mark.asyncio
 async def test_spa_favicon_svg_returns_200():
     """Kasus 5: File legal /favicon.svg tetap harus 200 dan mengembalikan konten SVG."""
