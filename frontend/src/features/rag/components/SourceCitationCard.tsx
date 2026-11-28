@@ -71,14 +71,6 @@ export function SourceCitationCard({ sources }: SourceCitationCardProps) {
                           Hal. {String(pageNum)}{totalPages ? `/${String(totalPages)}` : ''}
                         </span>
                       )}
-                      {((src as any).bbox || (src.metadata?.bbox as any)) && (
-                        <span
-                          className="px-1.5 py-0.5 rounded bg-blue-950/80 border border-blue-800/60 font-mono text-[10px] text-blue-300"
-                          title="Koordinat Visual Bounding Box Dokumen Fisik"
-                        >
-                          BBox: [{((src as any).bbox || (src.metadata?.bbox as any)).map((v: number) => Math.round(v)).join(', ')}]
-                        </span>
-                      )}
                       {src.relevance_score !== undefined && (
                         <Badge variant="emerald" className="text-[10px] font-sans">
                           Kecocokan {Math.round(src.relevance_score * 100)}%
@@ -136,11 +128,6 @@ export function SourceCitationCard({ sources }: SourceCitationCardProps) {
               <div className="text-[11px] text-slate-500 font-mono flex items-center gap-2">
                 {Boolean(selectedSource.metadata?.page) && (
                   <span>Halaman: {String(selectedSource.metadata?.page)}</span>
-                )}
-                {Boolean((selectedSource as any).bbox || selectedSource.metadata?.bbox) && (
-                  <span className="text-blue-400 bg-blue-950/60 px-2 py-0.5 rounded border border-blue-800/40">
-                    BBox: [{((selectedSource as any).bbox || selectedSource.metadata?.bbox).join(', ')}]
-                  </span>
                 )}
                 {Boolean(selectedSource.metadata?.file_type) && (
                   <span>• Tipe: {String(selectedSource.metadata?.file_type)}</span>

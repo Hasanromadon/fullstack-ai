@@ -82,7 +82,7 @@ export function RagView() {
       {/* Sleek Workspace Action Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-2.5 shadow-sm">
         {/* Left: Session ID & Telemetry Pill */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
           <button
             type="button"
@@ -113,7 +113,7 @@ export function RagView() {
         </div>
 
         {/* Right Action Group: Document Catalog, Export & Reset Session */}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {/* Document Catalog Button */}
           <Button
             variant="secondary"

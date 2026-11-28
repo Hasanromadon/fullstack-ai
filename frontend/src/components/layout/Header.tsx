@@ -67,7 +67,7 @@ export function Header({ activeTab, onOpenMobileSidebar }: HeaderProps) {
       <div className="flex items-center gap-3">
         <ApiKeyDialog />
         {/* CSAT Metric */}
-        {feedbackStats && (
+        {feedbackStats && feedbackStats.total > 0 && (
           <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/60 border border-slate-800 text-[11px] text-slate-300">
             <ThumbsUp className="w-3 h-3 text-amber-400" />
             <span className="text-slate-500 text-[10px] hidden sm:inline">Kepuasan:</span>
