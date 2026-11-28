@@ -76,3 +76,8 @@ Cache semantik mengikuti koleksi dokumen: dengan `QDRANT_COLLECTION` bawaan (`en
 ditambahkan ke namanya. Jawaban cache satu koleksi tidak pernah dipakai koleksi lain, sehingga server uji pada koleksi sementara
 tidak menyentuh cache produksi. Mengganti `QDRANT_COLLECTION` pada deployment yang sudah berjalan berarti mulai dengan cache
 kosong (cache otomatis dibangun ulang).
+
+## Status layanan dan worker ingest
+`GET /api/v1/health` menentukan status dari Ollama, Qdrant, dan Redis. Ia juga melaporkan `worker_connected` (denyut worker ARQ di
+Redis, diperbarui tiap 20 detik) sebagai informasi saja: worker yang mati **tidak** membuat health menjadi 503, karena kueri tetap
+berjalan, tetapi unggahan berkas tidak akan diproses. Antarmuka web menampilkan "Perlu perhatian" bila worker mati.

@@ -29,3 +29,4 @@ class HealthStatus(BaseModel):
     ollama_connected: bool
     qdrant_connected: bool = True
     redis_connected: bool = True
+    worker_connected: bool = False  # informasi saja: tidak memengaruhi status layanan
