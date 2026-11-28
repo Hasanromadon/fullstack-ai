@@ -15,7 +15,7 @@ export function App() {
 
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-slate-950 text-slate-100 font-sans selection:bg-amber-500/30 selection:text-amber-200">
-      {/* Desktop Left Sidebar (Gold Standard Enterprise Layout) */}
+      {/* Desktop Left Sidebar  */}
       <div className="hidden md:block">
         <Sidebar
           activeTab={activeTab}

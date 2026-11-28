@@ -3,17 +3,19 @@ export function Footer() {
     <footer className="border-t border-slate-800/80 bg-slate-950/80 py-4 text-xs text-slate-500">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2.5">
         <p className="text-slate-400">
-          Enterprise Knowledge Hub &copy; 2026. Portal Informasi & Kebijakan Resmi Internal.
+          Local RAG ID &copy; 2026 Hasan Romadon. Tanya jawab dokumen berbasis RAG.
         </p>
         <div className="flex items-center gap-3 text-slate-500 text-[11px]">
-          <span className="flex items-center gap-1.5 text-emerald-400/90 font-medium">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-            Keamanan Data On-Premise Aktif
-          </span>
+          <span>Lisensi MIT</span>
           <span>•</span>
-          <span>Akses Terenkripsi</span>
-          <span>•</span>
-          <span>Kebijakan Kepatuhan Perusahaan</span>
+          <a
+            href="https://github.com/Hasanromadon/local-rag-id"
+            target="_blank"
+            rel="noreferrer"
+            className="text-slate-400 hover:text-slate-200"
+          >
+            GitHub
+          </a>
         </div>
       </div>
     </footer>

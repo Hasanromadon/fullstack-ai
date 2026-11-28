@@ -41,10 +41,10 @@ export function RagView() {
     setExportDropdownOpen(false);
     if (!messages || messages.length === 0) return;
     const dateStr = new Date().toISOString().split('T')[0];
-    let md = `# Laporan Konsultasi Kebijakan Resmi Internal\n`;
+    let md = `# Laporan Tanya Jawab Dokumen\n`;
     md += `Tanggal: ${dateStr}\n`;
     md += `ID Sesi: ${sessionId}\n`;
-    md += `Platform: Enterprise Knowledge Hub (100% On-Premise)\n\n`;
+    md += `Platform: Local RAG ID\n\n`;
     md += `---\n\n`;
 
     messages.forEach((m, idx) => {
@@ -52,7 +52,7 @@ export function RagView() {
       md += `### ${idx + 1}. ${sender} (${m.timestamp || ''})\n\n`;
       md += `${m.text}\n\n`;
       if (m.sources && m.sources.length > 0) {
-        md += `**Rujukan Dokumen Resmi:**\n`;
+        md += `**Rujukan Dokumen:**\n`;
         m.sources.forEach((s) => {
           const docName = (s.metadata?.source as string) || 'Dokumen Kebijakan';
           md += `- ${docName} (Kesesuaian: ${Math.round((s.relevance_score || 0) * 100)}%)\n`;

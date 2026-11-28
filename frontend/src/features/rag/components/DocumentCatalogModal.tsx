@@ -200,7 +200,7 @@ export function DocumentCatalogModal({ isOpen, onClose }: DocumentCatalogModalPr
         <div className="pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-500 shrink-0">
           <div className="flex items-center gap-1.5 text-slate-400">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Basis pengetahuan tersimpan 100% lokal on-premise.</span>
+            <span>Dokumen diindeks di server ini.</span>
           </div>
 
           <button

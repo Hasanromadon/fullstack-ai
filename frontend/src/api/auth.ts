@@ -1,5 +1,5 @@
 // API key untuk header X-API-Key. Disimpan di localStorage (per-perangkat); gagal baca/tulis tidak boleh merusak aplikasi.
-const STORAGE_KEY = 'enterprise_api_key';
+const STORAGE_KEY = 'local_rag_api_key';
 export const AUTH_REQUIRED_EVENT = 'auth-required';
 
 export function getApiKey(): string {

@@ -8,7 +8,7 @@ async def test_ui_root_endpoint():
     async with AsyncClient(transport=transport, base_url="http://test") as client:
         response = await client.get("/")
         assert response.status_code == 200
-        assert "Enterprise AI Gateway" in response.text
+        assert "Local RAG ID" in response.text
 
 @pytest.mark.asyncio
 async def test_extract_validation_failure_on_short_text():

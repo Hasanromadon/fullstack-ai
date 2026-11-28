@@ -124,7 +124,7 @@ def create_application() -> FastAPI:
         return JSONResponse(
             content={
                 "status": "online",
-                "service": "Enterprise AI Gateway",
+                "service": "Local RAG ID",
                 "version": settings.VERSION,
                 "docs": "/docs",
                 "frontend": "http://localhost:3000"

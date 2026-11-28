@@ -41,7 +41,7 @@ export function Sidebar({
       id: 'rag' as TabId,
       label: 'Basis Pengetahuan (RAG)',
       shortLabel: 'RAG',
-      desc: 'Dokumen & Kebijakan Resmi',
+      desc: 'Dokumen yang diunggah',
       badge: 'Utama',
       icon: <BookOpen className="w-4 h-4 shrink-0" />,
     },
@@ -88,10 +88,10 @@ export function Sidebar({
             {!isCollapsed && (
               <div className="truncate">
                 <span className="font-semibold text-slate-100 text-sm leading-tight tracking-tight block truncate">
-                  Enterprise AI Hub
+                  Local RAG ID
                 </span>
                 <span className="text-[10px] text-slate-400 font-normal block truncate">
-                  Internal Enterprise Portal
+                  Tanya jawab dokumen
                 </span>
               </div>
             )}
@@ -174,13 +174,13 @@ export function Sidebar({
               ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400'
               : 'bg-amber-500/10 border-amber-500/20 text-amber-400'
           }`}
-          title="Infrastruktur On-Premise (LLM, Vector Store, Cache) Normal"
+          title="Status layanan (LLM, vector store, cache)"
         >
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           {!isCollapsed && (
             <div className="flex-1 min-w-0">
               <span className="font-medium text-[11px] block truncate">Sistem Normal</span>
-              <span className="text-[9px] text-slate-400 block truncate">100% On-Premise Aktif</span>
+              <span className="text-[9px] text-slate-400 block truncate">Layanan berjalan</span>
             </div>
           )}
           {isHealthFetching && (

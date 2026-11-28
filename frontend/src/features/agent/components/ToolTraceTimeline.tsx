@@ -27,7 +27,7 @@ export function ToolTraceTimeline({ tools }: ToolTraceTimelineProps) {
       <div className="flex items-center gap-2">
         <Database className="w-3.5 h-3.5 text-amber-400" />
         <h4 className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
-          Jejak Eksekusi Sistem & Alat ({tools.length} Langkah Terverifikasi)
+          Jejak Eksekusi Sistem & Alat ({tools.length} langkah)
         </h4>
       </div>
 

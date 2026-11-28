@@ -11,7 +11,7 @@ export function StreamingView() {
     'Jelaskan konsep Vector Database dan Re-Ranking dalam arsitektur RAG modern secara ringkas dan analogis.'
   );
   const [systemPrompt, setSystemPrompt] = useState(
-    'Anda adalah AI Enterprise Architect senior yang berpengalaman dalam LLM inference engine dan database vector.'
+    'Anda adalah arsitek AI senior yang berpengalaman dalam LLM inference engine dan database vector.'
   );
   const [showSystem, setShowSystem] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -112,9 +112,9 @@ export function StreamingView() {
             </span>
             <div className="flex flex-wrap items-center gap-2">
               {[
-                'Arsitektur Keamanan Data On-Premise',
+                'Keamanan data pada model lokal',
                 'Peran Vektor Database & Re-ranking',
-                'Strategi Pencegahan Halusinasi AI Enterprise',
+                'Strategi mengurangi halusinasi pada RAG',
               ].map((preset) => (
                 <button
                   key={preset}

@@ -23,8 +23,8 @@ export function QualityMetricsDrawer({ isOpen, onClose }: QualityMetricsDrawerPr
     {
       label: 'Context Precision@K',
       value: metrics.avg_context_precision,
-      desc: 'Rasio kemurnian cuplikan dokumen terhadap pertanyaan. Memastikan teks yang dikirim ke LLM 100% relevan tanpa noise.',
-      benchmark: '> 0.85 (Standar Enterprise)',
+      desc: 'Rasio kemurnian cuplikan dokumen terhadap pertanyaan. Semakin tinggi, semakin sedikit teks tak relevan yang dikirim ke LLM.',
+      benchmark: '> 0.85 (target)',
     },
     {
       label: 'Groundedness / Faithfulness',
@@ -108,7 +108,7 @@ export function QualityMetricsDrawer({ isOpen, onClose }: QualityMetricsDrawerPr
         <div className="pt-2 border-t border-slate-800 flex items-center justify-between text-xs">
           <div className="flex items-center gap-1.5 text-emerald-400 text-[11px]">
             <CheckCircle2 className="w-3.5 h-3.5" />
-            <span>Semua metrik memenuhi standar kepatuhan enterprise.</span>
+            <span>Metrik dihitung otomatis dan hanya indikasi; periksa sumber jawaban.</span>
           </div>
 
           <button

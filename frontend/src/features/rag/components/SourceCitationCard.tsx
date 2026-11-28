@@ -47,7 +47,7 @@ export function SourceCitationCard({ sources }: SourceCitationCardProps) {
               const sourceName =
                 (src.metadata?.source as string) ||
                 (src.metadata?.file_type as string) ||
-                `Dokumen Resmi #${idx + 1}`;
+                `Dokumen #${idx + 1}`;
 
               const pageNum = src.metadata?.page;
               const totalPages = src.metadata?.total_pages;
@@ -116,7 +116,7 @@ export function SourceCitationCard({ sources }: SourceCitationCardProps) {
               <div className="flex items-center gap-2">
                 <FileText className="w-4 h-4 text-amber-400" />
                 <h3 className="font-semibold text-slate-200 text-sm truncate max-w-md">
-                  {(selectedSource.metadata?.source as string) || 'Kutipan Dokumen Resmi'}
+                  {(selectedSource.metadata?.source as string) || 'Kutipan dokumen'}
                 </h3>
               </div>
               <button

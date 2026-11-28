@@ -164,7 +164,7 @@ export function ChatFeed({
                 isUser ? 'ml-auto flex-row-reverse' : 'mr-auto'
               }`}
             >
-              {/* Enterprise Persona Badge */}
+              {/* Badge persona */}
               <div
                 className={`w-7 h-7 rounded-lg shrink-0 flex items-center justify-center text-xs font-semibold ${
                   isUser
@@ -361,7 +361,7 @@ export function ChatFeed({
           <span>
             Tekan <kbd className="px-1 py-0.5 rounded bg-slate-900 border border-slate-800 font-mono text-[9px] text-slate-400">Enter ↵</kbd> untuk kirim, <kbd className="px-1 py-0.5 rounded bg-slate-900 border border-slate-800 font-mono text-[9px] text-slate-400">Shift + Enter</kbd> baris baru
           </span>
-          <span className="hidden sm:inline">Pencarian terenkripsi & data dokumen tersimpan lokal</span>
+          <span className="hidden sm:inline">Jawaban hanya berasal dari dokumen yang diunggah</span>
         </div>
       </div>
     </div>

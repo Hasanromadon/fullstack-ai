@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { Menu, ThumbsUp, ShieldCheck } from 'lucide-react';
+import { Menu, ThumbsUp } from 'lucide-react';
 import { feedbackApi } from '../../api/endpoints';
 import { formatPercent } from '../../utils/formatters';
 import type { TabId } from './NavigationTabs';
@@ -21,12 +21,12 @@ export function Header({ activeTab, onOpenMobileSidebar }: HeaderProps) {
 
   const tabTitles: Record<TabId, { title: string; subtitle: string }> = {
     rag: {
-      title: 'Basis Pengetahuan Dokumen Resmi',
-      subtitle: 'Arsip Regulasi, UMK, & Kebijakan Internal',
+      title: 'Basis Pengetahuan Dokumen',
+      subtitle: 'Tanya jawab dari dokumen yang Anda unggah',
     },
     agent: {
       title: 'Asisten Operasional (Agent)',
-      subtitle: 'Eksekusi Tugas & Interaksi Database Terenkripsi',
+      subtitle: 'Eksekusi tugas dengan alat bantu (tool)',
     },
     extractor: {
       title: 'Ekstraktor Dokumen & Data',
@@ -66,12 +66,6 @@ export function Header({ activeTab, onOpenMobileSidebar }: HeaderProps) {
       {/* Right: Security & Satisfaction Markers */}
       <div className="flex items-center gap-3">
         <ApiKeyDialog />
-        {/* Compliance Badge */}
-        <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/60 border border-slate-800 text-[11px] text-slate-400">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-          <span>Kepatuhan On-Premise Terverifikasi</span>
-        </div>
-
         {/* CSAT Metric */}
         {feedbackStats && (
           <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/60 border border-slate-800 text-[11px] text-slate-300">

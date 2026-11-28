@@ -13,7 +13,7 @@ export function useRagChat() {
     {
       id: 'welcome',
       sender: 'assistant',
-      text: 'Halo! Saya asisten Enterprise Knowledge Hub. Tanyakan informasi seputar kebijakan cuti, reimbursement, tunjangan remote work, UMK 2026, atau dokumen perusahaan.',
+      text: 'Halo! Saya asisten dokumen Anda. Tanyakan informasi seputar kebijakan cuti, reimbursement, tunjangan remote work, UMK 2026, atau dokumen perusahaan.',
       timestamp: '09:00',
     },
   ]);

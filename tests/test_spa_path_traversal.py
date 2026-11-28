@@ -53,7 +53,7 @@ async def test_spa_path_traversal_must_not_leak_config():
     assert status == 200
     assert "class Settings" not in body, "CRITICAL: config.py bocor via raw ASGI path traversal!"
     assert "PROJECT_NAME" not in body
-    assert "Enterprise AI Gateway" in body  # Fallback ke index.html
+    assert "Local RAG ID" in body  # Fallback ke index.html
 
 
 @pytest.mark.asyncio
@@ -62,7 +62,7 @@ async def test_spa_path_traversal_must_not_leak_package_json():
     status, body = await execute_raw_asgi_request("/../package.json")
     assert status == 200
     assert '"dependencies"' not in body, "CRITICAL: package.json bocor via raw ASGI path traversal!"
-    assert "Enterprise AI Gateway" in body
+    assert "Local RAG ID" in body
 
 
 @pytest.mark.asyncio
@@ -70,8 +70,8 @@ async def test_spa_path_traversal_must_not_leak_etc_hosts():
     """Kasus 3: Raw path //etc/hosts tidak boleh membocorkan file OS."""
     status, body = await execute_raw_asgi_request("//etc/hosts")
     assert status == 200
-    assert "127.0.0.1" not in body or "Enterprise AI Gateway" in body
-    assert "Enterprise AI Gateway" in body
+    assert "127.0.0.1" not in body or "Local RAG ID" in body
+    assert "Local RAG ID" in body
 
 
 @pytest.mark.asyncio
@@ -81,7 +81,7 @@ async def test_spa_path_traversal_must_not_leak_absolute_repo_path():
     status, body = await execute_raw_asgi_request("/" + str(repo_file))
     assert status == 200
     assert "class Settings" not in body, "CRITICAL: Absolute path traversal membocorkan file repo!"
-    assert "Enterprise AI Gateway" in body
+    assert "Local RAG ID" in body
 
 
 @pytest.mark.asyncio

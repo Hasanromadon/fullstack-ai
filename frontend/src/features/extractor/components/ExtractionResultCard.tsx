@@ -38,7 +38,7 @@ export function ExtractionResultCard({ data, latency, fallbackUsed }: Extraction
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
             <h3 className="text-sm font-semibold text-slate-200">
-              Hasil Ekstraksi & Struktur Data Terverifikasi
+              Hasil Ekstraksi Terstruktur
             </h3>
           </div>
           <div className="flex items-center gap-2 text-xs">

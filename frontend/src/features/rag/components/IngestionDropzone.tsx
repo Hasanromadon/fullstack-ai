@@ -101,7 +101,7 @@ export function IngestionDropzone() {
               dot
             >
               {job.status === 'COMPLETED'
-                ? 'Terverifikasi'
+                ? 'Selesai'
                 : job.status === 'FAILED'
                 ? 'Gagal'
                 : 'Memproses...'}
