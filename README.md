@@ -1,4 +1,6 @@
-# fullstack-ai
+# local-rag-id
+
+[![CI](https://github.com/Hasanromadon/local-rag-id/actions/workflows/ci.yml/badge.svg)](https://github.com/Hasanromadon/local-rag-id/actions/workflows/ci.yml)
 
 RAG (retrieval-augmented generation) berbahasa Indonesia yang berjalan lokal, ditujukan untuk model kecil
 (bawaan: `qwen3.5:4b` lewat Ollama). Pengguna mengunggah dokumen (PDF, Office, gambar, CSV), lalu bertanya; jawaban
@@ -164,6 +166,7 @@ mengizinkannya.
 
 ```bash
 .venv/bin/pytest -q          # butuh Qdrant, Redis, dan Ollama yang hidup; penuh sekitar 2-3 menit
+RAG_OFFLINE_TESTS=1 .venv/bin/pytest -q   # tanpa layanan (yang dijalankan CI): melewati tes di tests/requires_services.txt
 ```
 
 Benchmark kualitas yang bisa diulang (memakai koleksi sementara, tidak menyentuh data live):
@@ -182,6 +185,7 @@ Dokumen uji tidak disertakan karena hak redistribusi; cara menyusun set baru ada
 | [docs/operasional.md](docs/operasional.md) | Pemasangan, backup/restore, kalibrasi gerbang, pemantauan |
 | [docs/architecture.md](docs/architecture.md) | Arsitektur dan alur request |
 | [docs/ingestion-pipeline.md](docs/ingestion-pipeline.md) | Ekstraksi PDF, tabel, dan OCR |
+| [docs/studi-kasus.md](docs/studi-kasus.md) | Ringkasan satu halaman: masalah, hasil, dan apa yang tidak berhasil |
 | [docs/evaluasi.md](docs/evaluasi.md) | Metode dan hasil evaluasi, termasuk percobaan yang gagal |
 | [benchmarks/README.md](benchmarks/README.md) | Menjalankan dan menyusun benchmark |
 

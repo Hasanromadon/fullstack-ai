@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend (tes tanpa layanan)
+    runs-on: ubuntu-latest
+    env:
+      # Tes yang butuh Qdrant/Redis/Ollama dilewati (tests/requires_services.txt); alamat mati agar panggilan tak sengaja gagal cepat.
+      RAG_OFFLINE_TESTS: "1"
+      QDRANT_URL: http://127.0.0.1:1
+      REDIS_URL: redis://127.0.0.1:1/0
+      OLLAMA_BASE_URL: http://127.0.0.1:1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+
+  frontend:
+    name: Frontend (lint dan build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm build

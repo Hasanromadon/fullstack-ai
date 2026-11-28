@@ -1,5 +1,7 @@
 """Fixture bersama: test yang MENULIS data tidak boleh menyentuh koleksi live (enterprise_knowledge / semantic_cache)."""
+import os
 import uuid
+from pathlib import Path
 
 import pytest
 import pytest_asyncio
@@ -73,3 +75,15 @@ def _isolate_tests_from_local_auth(monkeypatch):
     """
     monkeypatch.setattr(settings, "API_KEY", None)
     monkeypatch.setattr(settings, "API_KEYS", {})
+
+
+def pytest_collection_modifyitems(config, items):
+    """RAG_OFFLINE_TESTS=1 melewati tes yang butuh Qdrant/Redis/Ollama (daftar di tests/requires_services.txt)."""
+    if os.environ.get("RAG_OFFLINE_TESTS") != "1":
+        return
+    listing = Path(__file__).with_name("requires_services.txt")
+    needs = {ln.strip() for ln in listing.read_text().splitlines() if ln.strip() and not ln.startswith("#")}
+    skip = pytest.mark.skip(reason="butuh layanan eksternal (RAG_OFFLINE_TESTS=1)")
+    for item in items:
+        if item.nodeid in needs:
+            item.add_marker(skip)
